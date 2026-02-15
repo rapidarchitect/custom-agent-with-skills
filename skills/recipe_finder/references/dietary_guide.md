@@ -6,22 +6,22 @@ This guide helps you understand common dietary restrictions and how to filter re
 
 ## Quick Reference Table
 
-| User Says | What It Means | API Filter |
-|-----------|---------------|------------|
-| "vegetarian" | No meat or fish | `diet=vegetarian` |
-| "vegan" | No animal products | `diet=vegan` |
-| "gluten-free" | No wheat, barley, rye | `intolerances=gluten` |
-| "dairy-free" | No milk products | `intolerances=dairy` |
-| "keto" / "low-carb" | High fat, very low carb | `diet=ketogenic` |
-| "paleo" | No grains, legumes, dairy | `diet=paleo` |
-| "nut-free" | No tree nuts or peanuts | `intolerances=tree nut,peanut` |
-| "egg-free" | No eggs | `intolerances=egg` |
-| "pescatarian" | Vegetarian + fish | `diet=pescetarian` |
-| "whole30" | No sugar, grains, legumes, dairy | `diet=whole30` |
-| "healthy" | Usually means low calorie | `maxCalories=500` |
-| "low sodium" | Reduced salt | Manual filtering |
-| "halal" | Islamic dietary laws | Manual filtering |
-| "kosher" | Jewish dietary laws | Manual filtering |
+| User Says           | What It Means                    | API Filter                     |
+| ------------------- | -------------------------------- | ------------------------------ |
+| "vegetarian"        | No meat or fish                  | `diet=vegetarian`              |
+| "vegan"             | No animal products               | `diet=vegan`                   |
+| "gluten-free"       | No wheat, barley, rye            | `intolerances=gluten`          |
+| "dairy-free"        | No milk products                 | `intolerances=dairy`           |
+| "keto" / "low-carb" | High fat, very low carb          | `diet=ketogenic`               |
+| "paleo"             | No grains, legumes, dairy        | `diet=paleo`                   |
+| "nut-free"          | No tree nuts or peanuts          | `intolerances=tree nut,peanut` |
+| "egg-free"          | No eggs                          | `intolerances=egg`             |
+| "pescatarian"       | Vegetarian + fish                | `diet=pescetarian`             |
+| "whole30"           | No sugar, grains, legumes, dairy | `diet=whole30`                 |
+| "healthy"           | Usually means low calorie        | `maxCalories=500`              |
+| "low sodium"        | Reduced salt                     | Manual filtering               |
+| "halal"             | Islamic dietary laws             | Manual filtering               |
+| "kosher"            | Jewish dietary laws              | Manual filtering               |
 
 ---
 
@@ -30,17 +30,20 @@ This guide helps you understand common dietary restrictions and how to filter re
 ### Vegetarian
 
 **Excludes:**
+
 - All meat (beef, pork, lamb, poultry)
 - Fish and seafood
 - Animal-derived gelatin
 
 **Includes:**
+
 - Eggs (ovo-vegetarian)
 - Dairy (lacto-vegetarian)
 - Honey
 - Plant-based foods
 
 **Common substitutions:**
+
 - Meat → Tofu, tempeh, seitan, legumes
 - Gelatin → Agar-agar
 - Chicken broth → Vegetable broth
@@ -50,6 +53,7 @@ This guide helps you understand common dietary restrictions and how to filter re
 ### Vegan
 
 **Excludes:**
+
 - All meat and fish
 - Dairy (milk, cheese, butter, cream)
 - Eggs
@@ -58,11 +62,13 @@ This guide helps you understand common dietary restrictions and how to filter re
 - Some sugars (processed with bone char)
 
 **Includes:**
+
 - All plant-based foods
 - Plant milks (oat, almond, soy)
 - Nutritional yeast
 
 **Common substitutions:**
+
 - Butter → Vegan butter, coconut oil
 - Milk → Oat milk, almond milk
 - Cheese → Nutritional yeast, vegan cheese
@@ -74,6 +80,7 @@ This guide helps you understand common dietary restrictions and how to filter re
 ### Gluten-Free
 
 **Excludes:**
+
 - Wheat (bread, pasta, most baked goods)
 - Barley
 - Rye
@@ -82,6 +89,7 @@ This guide helps you understand common dietary restrictions and how to filter re
 - Beer (unless gluten-free)
 
 **Includes:**
+
 - Rice
 - Corn
 - Quinoa
@@ -91,6 +99,7 @@ This guide helps you understand common dietary restrictions and how to filter re
 - Most vegetables and fruits
 
 **Hidden gluten sources:**
+
 - Soy sauce → Use tamari (gluten-free soy sauce)
 - Worcestershire sauce
 - Some salad dressings
@@ -98,6 +107,7 @@ This guide helps you understand common dietary restrictions and how to filter re
 - Malt vinegar
 
 **Common substitutions:**
+
 - Pasta → Rice pasta, chickpea pasta
 - Flour → Almond flour, rice flour, GF flour blend
 - Bread → Gluten-free bread
@@ -108,6 +118,7 @@ This guide helps you understand common dietary restrictions and how to filter re
 ### Dairy-Free
 
 **Excludes:**
+
 - Milk
 - Cheese
 - Butter
@@ -117,18 +128,21 @@ This guide helps you understand common dietary restrictions and how to filter re
 - Whey and casein (hidden in many products)
 
 **Includes:**
+
 - Plant milks
 - Coconut cream
 - Vegan cheeses
 - All meats, fish, eggs
 
 **Hidden dairy sources:**
+
 - Many breads contain milk
 - Some chips contain whey
 - Margarine may contain dairy
 - "Non-dairy" creamer may contain casein
 
 **Common substitutions:**
+
 - Milk → Oat milk, coconut milk, almond milk
 - Butter → Olive oil, coconut oil, vegan butter
 - Cream → Coconut cream, cashew cream
@@ -139,11 +153,13 @@ This guide helps you understand common dietary restrictions and how to filter re
 ### Ketogenic (Keto)
 
 **Macronutrient Target:**
+
 - 70-75% fat
 - 20-25% protein
 - 5-10% carbs (usually <50g/day, strict <20g)
 
 **Excludes:**
+
 - Sugar and sweeteners (except stevia, erythritol)
 - Grains (bread, rice, pasta)
 - Most fruits (except berries in moderation)
@@ -151,6 +167,7 @@ This guide helps you understand common dietary restrictions and how to filter re
 - Legumes (beans, lentils)
 
 **Includes:**
+
 - Meat and fatty fish
 - Eggs
 - Cheese and cream
@@ -160,6 +177,7 @@ This guide helps you understand common dietary restrictions and how to filter re
 - Avocados
 
 **Keto-friendly recipes typically feature:**
+
 - High fat content
 - Moderate protein
 - Very low net carbs
@@ -172,6 +190,7 @@ This guide helps you understand common dietary restrictions and how to filter re
 **Philosophy:** Eat like our ancestors (hunter-gatherers)
 
 **Excludes:**
+
 - Grains (wheat, rice, oats)
 - Legumes (beans, lentils, peanuts)
 - Dairy
@@ -180,6 +199,7 @@ This guide helps you understand common dietary restrictions and how to filter re
 - Vegetable oils (canola, soybean)
 
 **Includes:**
+
 - Meat (preferably grass-fed)
 - Fish and seafood
 - Eggs
@@ -189,6 +209,7 @@ This guide helps you understand common dietary restrictions and how to filter re
 - Healthy fats (olive oil, coconut oil, avocado)
 
 **Common substitutions:**
+
 - Pasta → Zucchini noodles, spaghetti squash
 - Rice → Cauliflower rice
 - Flour → Almond flour, coconut flour
@@ -203,6 +224,7 @@ This guide helps you understand common dietary restrictions and how to filter re
 **FODMAP stands for:** Fermentable Oligosaccharides, Disaccharides, Monosaccharides, and Polyols
 
 **High FODMAP foods to avoid:**
+
 - Onions and garlic
 - Wheat
 - Many fruits (apples, pears, watermelon)
@@ -211,6 +233,7 @@ This guide helps you understand common dietary restrictions and how to filter re
 - Some sweeteners (honey, high fructose corn syrup)
 
 **Low FODMAP alternatives:**
+
 - Garlic-infused oil (instead of garlic)
 - Green parts of scallions
 - Lactose-free dairy
@@ -221,11 +244,13 @@ This guide helps you understand common dietary restrictions and how to filter re
 ## Food Allergies vs. Intolerances
 
 ### Allergies (Immune Response)
+
 - Can be life-threatening
 - Complete avoidance required
 - Common: peanuts, tree nuts, shellfish, fish, eggs, milk, wheat, soy
 
 ### Intolerances (Digestive Issues)
+
 - Uncomfortable but not dangerous
 - Small amounts may be tolerable
 - Common: lactose, gluten, FODMAPs
@@ -254,16 +279,19 @@ These account for 90% of food allergies:
 Users often have multiple restrictions. Combine filters:
 
 **Vegan + Gluten-Free:**
+
 ```
 diet=vegan&intolerances=gluten
 ```
 
 **Keto + Dairy-Free:**
+
 ```
 diet=ketogenic&intolerances=dairy
 ```
 
 **Multiple Allergies:**
+
 ```
 intolerances=peanut,tree nut,dairy
 ```
@@ -282,15 +310,15 @@ intolerances=peanut,tree nut,dairy
 
 ## Common Substitution Cheat Sheet
 
-| Original | Substitution |
-|----------|--------------|
-| Butter | Olive oil, coconut oil, vegan butter |
-| Milk | Oat milk, almond milk, coconut milk |
-| Eggs (binding) | Flax egg, chia egg, banana |
-| Eggs (leavening) | Aquafaba, baking soda + vinegar |
-| Flour | Almond flour, oat flour, GF blend |
-| Pasta | Zucchini noodles, rice noodles |
-| Rice | Cauliflower rice, quinoa |
-| Sugar | Maple syrup, honey, stevia |
-| Soy sauce | Tamari, coconut aminos |
-| Cream | Coconut cream, cashew cream |
+| Original         | Substitution                         |
+| ---------------- | ------------------------------------ |
+| Butter           | Olive oil, coconut oil, vegan butter |
+| Milk             | Oat milk, almond milk, coconut milk  |
+| Eggs (binding)   | Flax egg, chia egg, banana           |
+| Eggs (leavening) | Aquafaba, baking soda + vinegar      |
+| Flour            | Almond flour, oat flour, GF blend    |
+| Pasta            | Zucchini noodles, rice noodles       |
+| Rice             | Cauliflower rice, quinoa             |
+| Sugar            | Maple syrup, honey, stevia           |
+| Soy sauce        | Tamari, coconut aminos               |
+| Cream            | Coconut cream, cashew cream          |

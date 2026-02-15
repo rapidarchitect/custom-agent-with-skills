@@ -67,16 +67,16 @@ def search():
 
 ### Input Validation Guidelines
 
-| Input Type | Validation Rules |
-|------------|-----------------|
-| Email | Regex pattern, max length 254 |
-| Username | Alphanumeric, 3-50 chars, no spaces |
-| Password | Min 8 chars, complexity requirements |
-| Phone | Digits only, length 10-15 |
-| URL | Valid URL format, allowed schemes only |
+| Input Type  | Validation Rules                              |
+| ----------- | --------------------------------------------- |
+| Email       | Regex pattern, max length 254                 |
+| Username    | Alphanumeric, 3-50 chars, no spaces           |
+| Password    | Min 8 chars, complexity requirements          |
+| Phone       | Digits only, length 10-15                     |
+| URL         | Valid URL format, allowed schemes only        |
 | File upload | Extension whitelist, size limit, content type |
-| Numeric | Range limits, integer vs float |
-| Date | Valid format, reasonable range |
+| Numeric     | Range limits, integer vs float                |
+| Date        | Valid format, reasonable range                |
 
 ---
 
@@ -351,13 +351,13 @@ def get_user(username):
 
 ### SQL Injection Attack Examples
 
-| Attack Type | Example Input | Impact |
-|-------------|---------------|--------|
-| Basic injection | `' OR '1'='1` | Bypass authentication |
-| UNION attack | `' UNION SELECT password FROM users--` | Data extraction |
-| Stacked queries | `'; DROP TABLE users;--` | Data destruction |
-| Blind injection | `' AND (SELECT COUNT(*) FROM users) > 0--` | Information disclosure |
-| Time-based | `' AND SLEEP(5)--` | Confirming vulnerability |
+| Attack Type     | Example Input                              | Impact                   |
+| --------------- | ------------------------------------------ | ------------------------ |
+| Basic injection | `' OR '1'='1`                              | Bypass authentication    |
+| UNION attack    | `' UNION SELECT password FROM users--`     | Data extraction          |
+| Stacked queries | `'; DROP TABLE users;--`                   | Data destruction         |
+| Blind injection | `' AND (SELECT COUNT(*) FROM users) > 0--` | Information disclosure   |
+| Time-based      | `' AND SLEEP(5)--`                         | Confirming vulnerability |
 
 ---
 
@@ -827,27 +827,27 @@ def read_file_secure(filename: str, base_dir: Path) -> str:
 
 ## OWASP Top 10 Quick Reference
 
-| Rank | Vulnerability | Key Mitigations |
-|------|--------------|-----------------|
-| A01 | Broken Access Control | Authorization checks, RBAC, deny by default |
-| A02 | Cryptographic Failures | TLS, strong encryption, proper key management |
-| A03 | Injection | Parameterized queries, input validation, ORMs |
-| A04 | Insecure Design | Threat modeling, secure design patterns |
-| A05 | Security Misconfiguration | Secure defaults, hardening, updates |
-| A06 | Vulnerable Components | Dependency scanning, regular updates |
-| A07 | Auth Failures | MFA, secure passwords, session management |
-| A08 | Data Integrity Failures | Signed updates, CI/CD security, integrity checks |
-| A09 | Logging Failures | Audit logging, monitoring, alerting |
-| A10 | Server-Side Request Forgery | URL validation, allowlists, network segmentation |
+| Rank | Vulnerability               | Key Mitigations                                  |
+| ---- | --------------------------- | ------------------------------------------------ |
+| A01  | Broken Access Control       | Authorization checks, RBAC, deny by default      |
+| A02  | Cryptographic Failures      | TLS, strong encryption, proper key management    |
+| A03  | Injection                   | Parameterized queries, input validation, ORMs    |
+| A04  | Insecure Design             | Threat modeling, secure design patterns          |
+| A05  | Security Misconfiguration   | Secure defaults, hardening, updates              |
+| A06  | Vulnerable Components       | Dependency scanning, regular updates             |
+| A07  | Auth Failures               | MFA, secure passwords, session management        |
+| A08  | Data Integrity Failures     | Signed updates, CI/CD security, integrity checks |
+| A09  | Logging Failures            | Audit logging, monitoring, alerting              |
+| A10  | Server-Side Request Forgery | URL validation, allowlists, network segmentation |
 
 ---
 
 ## Security Review Severity Ratings
 
-| Severity | Criteria | Response Time |
-|----------|----------|---------------|
-| **Critical** | Actively exploitable, data breach risk | Immediate fix required |
-| **High** | Serious vulnerability, likely exploitable | Fix within 24-48 hours |
-| **Medium** | Moderate risk, requires specific conditions | Fix within 1 week |
-| **Low** | Minor issue, limited impact | Fix in next release |
-| **Info** | Best practice recommendation | Consider for improvement |
+| Severity     | Criteria                                    | Response Time            |
+| ------------ | ------------------------------------------- | ------------------------ |
+| **Critical** | Actively exploitable, data breach risk      | Immediate fix required   |
+| **High**     | Serious vulnerability, likely exploitable   | Fix within 24-48 hours   |
+| **Medium**   | Moderate risk, requires specific conditions | Fix within 1 week        |
+| **Low**      | Minor issue, limited impact                 | Fix in next release      |
+| **Info**     | Best practice recommendation                | Consider for improvement |

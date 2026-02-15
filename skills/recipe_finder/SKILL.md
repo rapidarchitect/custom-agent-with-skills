@@ -35,6 +35,7 @@ When a user asks about recipes or cooking:
 ### Step 1: Understand the Query
 
 Identify what the user needs:
+
 - **Ingredient-based**: "What can I make with [ingredients]?"
 - **Cuisine search**: "Give me Italian recipes"
 - **Dietary needs**: "Keto dinner ideas"
@@ -48,11 +49,13 @@ ALWAYS read `references/api_reference.md` before making API calls. The APIs have
 ### Step 3: Choose the Right API
 
 **Option A: TheMealDB (Simpler, Completely Free)**
+
 - Good for: Basic recipe search, random recipes, category browsing
 - URL: `https://www.themealdb.com/api/json/v1/1/`
 - No API key needed (use "1" as the key)
 
 **Option B: Spoonacular (More Powerful, Free Tier)**
+
 - Good for: Ingredient search, nutrition, dietary filters
 - Requires API key (free tier: 150 points/day)
 - More detailed data but limited calls
@@ -60,11 +63,13 @@ ALWAYS read `references/api_reference.md` before making API calls. The APIs have
 ### Step 4: Make the API Call
 
 **TheMealDB Example** (search by name):
+
 ```
 https://www.themealdb.com/api/json/v1/1/search.php?s=chicken
 ```
 
 **Spoonacular Example** (search by ingredients):
+
 ```
 https://api.spoonacular.com/recipes/findByIngredients?ingredients=chicken,broccoli&number=5&apiKey=YOUR_KEY
 ```
@@ -72,6 +77,7 @@ https://api.spoonacular.com/recipes/findByIngredients?ingredients=chicken,brocco
 ### Step 5: Present Results
 
 Format recipes clearly with:
+
 - Recipe name
 - Brief description or cuisine type
 - Key ingredients
@@ -81,16 +87,16 @@ Format recipes clearly with:
 
 ## Dietary Restriction Mappings
 
-| User Says... | API Parameter |
-|--------------|---------------|
-| "vegetarian" | `diet=vegetarian` |
-| "vegan" | `diet=vegan` |
-| "gluten-free" | `intolerances=gluten` |
-| "dairy-free" | `intolerances=dairy` |
-| "keto" or "low-carb" | `diet=ketogenic` |
-| "paleo" | `diet=paleo` |
-| "nut-free" | `intolerances=tree nut,peanut` |
-| "healthy" | `maxCalories=500` or `diet=whole30` |
+| User Says...         | API Parameter                       |
+| -------------------- | ----------------------------------- |
+| "vegetarian"         | `diet=vegetarian`                   |
+| "vegan"              | `diet=vegan`                        |
+| "gluten-free"        | `intolerances=gluten`               |
+| "dairy-free"         | `intolerances=dairy`                |
+| "keto" or "low-carb" | `diet=ketogenic`                    |
+| "paleo"              | `diet=paleo`                        |
+| "nut-free"           | `intolerances=tree nut,peanut`      |
+| "healthy"            | `maxCalories=500` or `diet=whole30` |
 
 ## Cuisine Types
 
@@ -99,12 +105,14 @@ TheMealDB categories: American, British, Canadian, Chinese, Croatian, Dutch, Egy
 ## Resources
 
 ALWAYS read these before making API calls:
+
 - `references/api_reference.md` - Complete API documentation for both services
 - `references/dietary_guide.md` - Detailed dietary restriction information
 
 ## Examples
 
 ### Example 1: Ingredient-Based Search
+
 User asks: "What can I make with chicken, garlic, and lemon?"
 
 1. Load API reference
@@ -112,6 +120,7 @@ User asks: "What can I make with chicken, garlic, and lemon?"
 3. Return 3-5 recipe suggestions with names and key details
 
 ### Example 2: Dietary Restriction
+
 User asks: "I need gluten-free dinner ideas"
 
 1. Load API reference
@@ -120,6 +129,7 @@ User asks: "I need gluten-free dinner ideas"
 4. Highlight that recipes are gluten-free in response
 
 ### Example 3: Quick Recipe
+
 User asks: "Give me an easy pasta recipe"
 
 1. Search TheMealDB for "pasta"
@@ -127,6 +137,7 @@ User asks: "Give me an easy pasta recipe"
 3. Provide full recipe with ingredients and instructions
 
 ### Example 4: Nutrition Query
+
 User asks: "How many calories in chicken alfredo?"
 
 1. Search for chicken alfredo recipe
@@ -134,6 +145,7 @@ User asks: "How many calories in chicken alfredo?"
 3. Provide calorie and macro breakdown per serving
 
 ### Example 5: Random Inspiration
+
 User asks: "What should I cook tonight?"
 
 1. Use TheMealDB random endpoint: `/random.php`

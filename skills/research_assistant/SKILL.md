@@ -34,6 +34,7 @@ When a user asks about research or academic papers:
 ### Step 1: Understand the Query
 
 Identify what the user wants:
+
 - **Topic search**: "papers about transformer architectures"
 - **Author search**: "papers by Geoffrey Hinton"
 - **Citation search**: "what papers cite this one"
@@ -48,17 +49,20 @@ ALWAYS read `references/api_reference.md` before making API calls to ensure you 
 **IMPORTANT: Make ONE well-constructed search query.** Do not make multiple API calls with variations of the same query. The API has rate limits, and multiple calls waste quota.
 
 For topic searches, use the paper search endpoint:
+
 ```
 https://api.semanticscholar.org/graph/v1/paper/search?query=YOUR_QUERY
 ```
 
 Tips for effective single queries:
+
 - Use specific, focused keywords (e.g., "transformer attention mechanism" not just "transformer")
 - Include relevant filters like `year`, `minCitationCount`, or `fieldsOfStudy` to narrow results
 - Request enough fields in one call: `title,authors,year,citationCount,abstract,tldr`
 - If the first query returns no results, ask the user to refine their search rather than trying variations
 
 Key parameters:
+
 - `query`: Search terms (required)
 - `fields`: Which data to return (see API reference)
 - `limit`: Number of results (default 10, max 100)
@@ -67,6 +71,7 @@ Key parameters:
 ### Step 4: Present Results
 
 Format results clearly with:
+
 - Paper title
 - Authors (first author et al. if many)
 - Year published
@@ -93,12 +98,14 @@ Semantic Scholar accepts multiple ID formats:
 ## Resources
 
 ALWAYS read these before making API calls:
+
 - `references/api_reference.md` - Complete Semantic Scholar API documentation
 - `references/search_tips.md` - Advanced search techniques and query optimization
 
 ## Examples
 
 ### Example 1: Topic Search
+
 User asks: "Find papers about large language models from 2023"
 
 1. Load API reference
@@ -106,6 +113,7 @@ User asks: "Find papers about large language models from 2023"
 3. Format results with titles, authors, years, and citation counts
 
 ### Example 2: Author Search
+
 User asks: "What has Yann LeCun published recently?"
 
 1. First find author ID via author search
@@ -113,6 +121,7 @@ User asks: "What has Yann LeCun published recently?"
 3. Filter/sort by year for recent work
 
 ### Example 3: Citation Analysis
+
 User asks: "What papers cite 'Attention Is All You Need'?"
 
 1. Find paper ID for "Attention Is All You Need"
@@ -120,6 +129,7 @@ User asks: "What papers cite 'Attention Is All You Need'?"
 3. Present most influential citations (by citation count)
 
 ### Example 4: Research Overview
+
 User asks: "What does the research say about sleep and memory?"
 
 1. Search for papers on "sleep memory consolidation"

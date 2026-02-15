@@ -92,6 +92,7 @@ async def load_skill(
 ## Development Workflow
 
 **Setup environment:**
+
 ```bash
 # Create virtual environment
 python -m venv .venv
@@ -107,11 +108,13 @@ uv pip install -e .
 ```
 
 **Run CLI agent:**
+
 ```bash
 python -m src.cli
 ```
 
 **Run tests:**
+
 ```bash
 pytest tests/ -v
 ```
@@ -123,6 +126,7 @@ pytest tests/ -v
 ### Environment Variables
 
 **ALL configuration in .env file:**
+
 ```bash
 # LLM Provider
 LLM_PROVIDER=openrouter
@@ -141,6 +145,7 @@ LOG_LEVEL=INFO
 ### Pydantic Settings
 
 **Use Pydantic Settings for type-safe configuration:**
+
 ```python
 from pydantic_settings import BaseSettings
 from pydantic import Field, ConfigDict
@@ -167,6 +172,7 @@ class Settings(BaseSettings):
 ### The Three Levels
 
 **Level 1 - Metadata Discovery (Always Loaded)**
+
 ```yaml
 # In system prompt - minimal tokens (~100 per skill)
 ---
@@ -176,6 +182,7 @@ description: Get weather information for locations. Use when user asks about wea
 ```
 
 **Level 2 - Full Instructions (Loaded on Invocation)**
+
 ```python
 # Agent decides skill is needed
 agent.call_tool("load_skill", skill_name="weather")
@@ -183,6 +190,7 @@ agent.call_tool("load_skill", skill_name="weather")
 ```
 
 **Level 3 - Resources (Loaded on Demand)**
+
 ```python
 # Instructions reference a resource
 "See references/api_reference.md for API documentation"
@@ -198,6 +206,7 @@ agent.call_tool("read_skill_file",
 ### Skill Directory Structure
 
 **Every skill follows this pattern:**
+
 ```
 skills/skill-name/
 ├── SKILL.md                 # YAML frontmatter + instructions
@@ -213,6 +222,7 @@ skills/skill-name/
 ### SKILL.md Format
 
 **Required structure:**
+
 ```markdown
 ---
 name: skill-name
@@ -248,6 +258,7 @@ Step-by-step instructions for using this skill...
 ## Examples
 
 ### Example 1: Simple Use Case
+
 User asks: "What's the weather in NYC?"
 Response: Call weather API, format response...
 
@@ -263,12 +274,14 @@ Additional considerations or limitations.
 ### SkillLoader Class
 
 **Core responsibilities:**
+
 1. Scan `skills/` directory for skill folders
 2. Parse YAML frontmatter from SKILL.md files
 3. Maintain skill metadata registry
 4. Generate system prompt section with skill metadata
 
 **Key methods:**
+
 ```python
 class SkillLoader:
     def discover_skills(self) -> List[SkillMetadata]:
@@ -284,6 +297,7 @@ class SkillLoader:
 ### SkillMetadata Model
 
 **Pydantic model for type-safe metadata:**
+
 ```python
 from pydantic import BaseModel
 from pathlib import Path
@@ -652,6 +666,7 @@ async def load_skill(
 ## Quick Reference
 
 **Skill Discovery:**
+
 ```python
 loader = SkillLoader(Path("skills"))
 skills = loader.discover_skills()
@@ -659,6 +674,7 @@ prompt_section = loader.get_skill_metadata_prompt()
 ```
 
 **Progressive Disclosure:**
+
 ```python
 # Level 1: Metadata in system prompt (automatic)
 # Level 2: Load full instructions
@@ -669,6 +685,7 @@ api_docs = await read_skill_file(ctx, "weather", "references/api_reference.md")
 ```
 
 **Pydantic AI Agent:**
+
 ```python
 # Define agent
 agent = Agent(model, deps_type=AgentDependencies, system_prompt="")
@@ -704,18 +721,21 @@ For detailed implementation patterns, see:
 ## Workshop Context
 
 This project serves as a workshop demonstration showing how to:
+
 1. Extract successful patterns from proprietary systems (Claude Skills)
 2. Implement those patterns in open frameworks (Pydantic AI)
 3. Build framework-agnostic, reusable components
 4. Scale beyond context window limitations through progressive disclosure
 
 **Key Demonstration Points:**
+
 - Progressive disclosure eliminates context window constraints
 - Skills are portable across any AI framework
 - Type-safe, testable agent architecture
 - Simple, understandable implementation
 
 **Workshop Deliverables:**
+
 - Complete working skill-based agent
 - Two demo skills (Weather, Code Review)
 - Clear documentation of progressive disclosure pattern

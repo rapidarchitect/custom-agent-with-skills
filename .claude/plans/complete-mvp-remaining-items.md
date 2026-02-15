@@ -7,6 +7,7 @@ Pay special attention to naming of existing utils types and models. Import from 
 ## Feature Description
 
 Complete all remaining items from the PRD to deliver a fully functional MVP of the Custom Skill-Based Pydantic AI Agent. This includes:
+
 1. Creating the advanced `code_review` skill with extensive reference materials (45KB+)
 2. Creating `tests/test_agent.py` for agent integration tests
 3. Completing and enhancing `README.md` with full setup and usage documentation
@@ -20,6 +21,7 @@ So that **I can understand progressive disclosure patterns and extend the system
 ## Problem Statement
 
 The current implementation is ~80% complete but missing:
+
 - The advanced `code_review` skill that demonstrates Level 3 progressive disclosure with large reference files
 - Agent integration tests to validate the system works end-to-end
 - Complete README documentation for workshop participants
@@ -27,11 +29,13 @@ The current implementation is ~80% complete but missing:
 ## Solution Statement
 
 Create the missing code_review skill with:
+
 - SKILL.md with multi-step review workflow
 - Multiple reference files (best_practices.md, security_checklist.md, common_antipatterns.md)
 - Scripts for lint checking (optional helpers)
 
 Add agent integration tests to validate:
+
 - Agent initialization and system prompt generation
 - Tool registration and invocation
 - Progressive disclosure flow
@@ -64,6 +68,7 @@ Update README with complete setup, usage, and workshop instructions.
 ### New Files to Create
 
 **Code Review Skill:**
+
 - `skills/code_review/SKILL.md` - Main skill file with YAML frontmatter and multi-step instructions
 - `skills/code_review/references/best_practices.md` - Best practices guide (~10KB)
 - `skills/code_review/references/security_checklist.md` - Security review checklist (~15KB)
@@ -71,9 +76,11 @@ Update README with complete setup, usage, and workshop instructions.
 - `skills/code_review/scripts/lint_patterns.py` - Simple helper script (optional, for demonstration)
 
 **Tests:**
+
 - `tests/test_agent.py` - Agent integration tests
 
 **Documentation:**
+
 - `README.md` - Full documentation (update existing)
 
 ### Relevant Documentation YOU SHOULD READ THESE BEFORE IMPLEMENTING!
@@ -85,6 +92,7 @@ Update README with complete setup, usage, and workshop instructions.
 ### Patterns to Follow
 
 **SKILL.md Frontmatter Format (from weather skill):**
+
 ```yaml
 ---
 name: skill-name
@@ -95,6 +103,7 @@ author: Workshop Team
 ```
 
 **Test Mock Pattern (from test_skill_tools.py):**
+
 ```python
 @dataclass
 class MockDependencies:
@@ -108,6 +117,7 @@ class MockContext:
 ```
 
 **Reference File Format (from api_reference.md):**
+
 - Use markdown with headers, tables, code blocks
 - Include practical examples
 - Structure for quick scanning (headers, bullets, tables)
@@ -121,6 +131,7 @@ class MockContext:
 Create the code_review skill directory structure and SKILL.md with multi-step review workflow instructions.
 
 **Tasks:**
+
 - Create skill directory structure
 - Write SKILL.md with comprehensive review instructions
 - Reference the documentation files that will be created
@@ -130,6 +141,7 @@ Create the code_review skill directory structure and SKILL.md with multi-step re
 Create the three major reference files that demonstrate Level 3 progressive disclosure.
 
 **Tasks:**
+
 - Create best_practices.md (~10KB)
 - Create security_checklist.md (~15KB)
 - Create common_antipatterns.md (~20KB)
@@ -140,6 +152,7 @@ Create the three major reference files that demonstrate Level 3 progressive disc
 Create comprehensive tests for the agent module.
 
 **Tasks:**
+
 - Test agent initialization
 - Test system prompt includes skill metadata
 - Test tool registration works
@@ -150,6 +163,7 @@ Create comprehensive tests for the agent module.
 Update README with complete project documentation.
 
 **Tasks:**
+
 - Project overview and key concepts
 - Installation and setup instructions
 - Usage examples
@@ -301,6 +315,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 ### Unit Tests
 
 **test_agent.py** should cover:
+
 - Agent tool registration (at least 5 tools: load_skill_tool, read_skill_file_tool, list_skill_files_tool, http_get_tool, http_post_tool)
 - System prompt generation with skill metadata
 - Mock-based testing without real LLM calls
@@ -308,6 +323,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 ### Integration Tests
 
 **Skill Discovery Integration:**
+
 - Verify both weather and code_review skills are discovered
 - Verify metadata is correctly parsed for both
 - Verify system prompt contains both skill descriptions
@@ -474,6 +490,7 @@ for name, min_size in files:
 ### Workshop Context
 
 This MVP completion enables the workshop to demonstrate:
+
 - Progressive disclosure in action (simple weather vs complex code_review)
 - How to create and structure skills
 - Testing patterns for skill-based agents

@@ -7,6 +7,7 @@ Pay special attention to naming of existing utils types and models. Import from 
 ## Feature Description
 
 Evolve the skill-based Pydantic AI agent to production readiness by:
+
 1. Migrating to UV package manager for modern Python tooling
 2. Implementing direct provider integrations (OpenRouter, OpenAI, Ollama) instead of generic OpenAI-compatible wrapper
 3. Converting skill tools to reusable Tool Sets (Pydantic AI feature)
@@ -25,6 +26,7 @@ So that **my agent is production-ready, maintainable, testable, and showcases be
 ## Problem Statement
 
 The current implementation has several limitations:
+
 1. **UV Partial Integration**: UV is configured but not consistently used; setup instructions still reference pip
 2. **Generic Provider Approach**: Using OpenAI-compatible base_url instead of direct provider integrations, limiting access to provider-specific features (OpenRouter fallbacks, attribution)
 3. **Tools Tightly Coupled to Agent**: Skill tools registered directly on agent, not reusable across different agents
@@ -35,6 +37,7 @@ The current implementation has several limitations:
 ## Solution Statement
 
 Transform the agent through systematic evolution:
+
 1. **Complete UV Migration**: Standardize on UV for all package management, venv creation, and command execution
 2. **Direct Provider Integrations**: Implement OpenRouter, OpenAI, and Ollama providers with proper authentication and provider-specific features
 3. **Tool Set Architecture**: Create `SkillToolSet` using Pydantic AI's `FunctionToolset` for modularity and reusability
@@ -47,11 +50,12 @@ Transform the agent through systematic evolution:
 **Feature Type**: Enhancement + Refactor
 **Estimated Complexity**: High
 **Primary Systems Affected**:
+
 - Package Management (pyproject.toml, tooling)
 - Provider Integration (src/providers.py, src/settings.py)
 - Agent Architecture (src/agent.py, new src/skill_toolset.py)
 - Testing Infrastructure (tests/evals/, new validation scripts)
-**Dependencies**:
+  **Dependencies**:
 - UV (external tool)
 - pydantic-ai>=0.0.30 (existing)
 - pydantic-evals (new)
@@ -64,30 +68,36 @@ Transform the agent through systematic evolution:
 ### Relevant Codebase Files - IMPORTANT: YOU MUST READ THESE FILES BEFORE IMPLEMENTING!
 
 **Provider & Settings:**
+
 - `src/providers.py` (lines 1-62) - Why: Current generic provider implementation to be replaced with direct integrations
 - `src/settings.py` (lines 1-58) - Why: Settings structure and Pydantic Settings pattern to extend
 - `.env` (lines 1-14) - Why: Current configuration to reorganize for multi-provider support
 
 **Agent & Tools:**
+
 - `src/agent.py` (lines 1-170) - Why: Agent definition, tool registration pattern, system prompt decorator
 - `src/skill_tools.py` (lines 1-243) - Why: Tool implementations to migrate to Tool Set
 - `src/dependencies.py` (lines 1-72) - Why: Dependency injection pattern and initialization
 
 **Testing Patterns:**
+
 - `tests/test_skill_loader.py` (lines 1-291) - Why: Test patterns, fixtures, mock structures
 - `tests/test_skill_tools.py` (lines 1-319) - Why: Async test patterns, security testing, error handling tests
 - `tests/test_agent.py` (lines 1-393) - Why: Integration test patterns, agent initialization tests
 
 **Project Configuration:**
+
 - `pyproject.toml` (lines 1-51) - Why: Dependency management, tool configs, UV section
 - `README.md` (lines 1-285) - Why: Documentation structure and setup instructions to update
 
 ### New Files to Create
 
 **Tool Set:**
+
 - `src/skill_toolset.py` - Skill tools as reusable FunctionToolset
 
 **Evaluation System:**
+
 - `tests/evals/__init__.py` - Package initialization
 - `tests/evals/skill_loading.yaml` - YAML dataset for skill loading verification
 - `tests/evals/response_quality.yaml` - YAML dataset for LLM-as-judge evaluation
@@ -95,31 +105,37 @@ Transform the agent through systematic evolution:
 - `tests/evals/run_evals.py` - Evaluation runner script
 
 **Validation Scripts:**
+
 - `scripts/__init__.py` - Scripts package initialization
 - `scripts/test_agent.py` - Interactive agent testing script
 - `scripts/validate_skills.py` - Automated skill validation
 - `scripts/run_full_validation.py` - Complete validation pipeline
 
 **Configuration:**
+
 - `.python-version` - Python version for UV
 - `.env.example` - Updated with all provider examples and Logfire (optional)
 
 ### Relevant Documentation - YOU SHOULD READ THESE BEFORE IMPLEMENTING!
 
 **UV Package Manager:**
+
 - [UV Official Documentation](https://docs.astral.sh/uv/) - Complete UV reference
 - [UV Project Workflows](https://docs.astral.sh/uv/guides/projects/) - Project setup and management
 
 **Pydantic AI Providers:**
+
 - [OpenRouter Integration](https://ai.pydantic.dev/models/openrouter/) - Direct OpenRouter provider with app attribution
 - [OpenAI Integration](https://ai.pydantic.dev/models/openai/) - Direct OpenAI provider
 - [Provider Overview](https://ai.pydantic.dev/models/overview/) - Provider architecture
 
 **Pydantic AI Tool Sets:**
+
 - [Tool Sets Documentation](https://ai.pydantic.dev/toolsets/) - FunctionToolset and reusable tools
 - [Tools Advanced](https://ai.pydantic.dev/tools-advanced/) - Tool composition patterns
 
 **Pydantic AI Evals:**
+
 - [Evals Quick Start](https://ai.pydantic.dev/evals/quick-start/) - Getting started with evals
 - [Custom Evaluators](https://ai.pydantic.dev/evals/evaluators/custom/) - Building custom evaluators
 - [LLM Judge Evaluators](https://ai.pydantic.dev/evals/evaluators/llm-judge/) - LLM-as-judge pattern
@@ -127,12 +143,14 @@ Transform the agent through systematic evolution:
 - [Dataset Serialization](https://ai.pydantic.dev/evals/how-to/dataset-serialization/) - YAML dataset format
 
 **Logfire Integration:**
+
 - [Logfire with Pydantic AI](https://ai.pydantic.dev/logfire/) - Instrumentation setup
 - [Logfire Configuration](https://logfire.pydantic.dev/docs/reference/configuration/) - Optional configuration
 
 ### Patterns to Follow
 
 **Naming Conventions:**
+
 ```python
 # From existing codebase
 # Functions: snake_case
@@ -150,6 +168,7 @@ def _parse_skill_metadata(self, skill_md: Path) -> Optional[SkillMetadata]:
 ```
 
 **Error Handling Pattern:**
+
 ```python
 # From src/skill_tools.py lines 32-42
 skill_loader = ctx.deps.skill_loader
@@ -165,6 +184,7 @@ if skill_name not in skill_loader.skills:
 ```
 
 **Logging Pattern:**
+
 ```python
 # From src/skill_loader.py lines 64-67
 logger.info(f"skill_discovered: name={metadata.name}, version={metadata.version}")
@@ -174,6 +194,7 @@ logger.exception(f"skill_yaml_parse_error: file={skill_md}, error={str(e)}")
 ```
 
 **Async Test Pattern:**
+
 ```python
 # From tests/test_skill_tools.py lines 56-78
 @pytest.mark.asyncio
@@ -197,6 +218,7 @@ async def test_load_skill_returns_instructions(self, tmp_path: Path) -> None:
 ```
 
 **Pydantic Settings Pattern:**
+
 ```python
 # From src/settings.py lines 13-47
 class Settings(BaseSettings):
@@ -217,6 +239,7 @@ class Settings(BaseSettings):
 ```
 
 **Tool Registration Pattern (Current - to be replaced):**
+
 ```python
 # From src/agent.py lines 54-73
 @skill_agent.tool
@@ -242,6 +265,7 @@ async def load_skill_tool(
 Complete UV integration by standardizing package management, updating configurations, and ensuring all commands use UV.
 
 **Tasks:**
+
 - Create `.python-version` file for UV Python version management
 - Update `pyproject.toml` to consolidate dev dependencies (remove duplication between `[project.optional-dependencies]` and `[tool.uv]`)
 - Run `uv sync` to create lock file and verify environment
@@ -253,6 +277,7 @@ Complete UV integration by standardizing package management, updating configurat
 Replace generic OpenAI-compatible approach with direct provider integrations for OpenRouter, OpenAI, and Ollama.
 
 **Tasks:**
+
 - Update `src/settings.py` with provider-specific fields (OpenRouter app URL/title, provider selection enum)
 - Rewrite `src/providers.py` with three provider factory functions
 - Update `.env` with current OpenRouter configuration
@@ -264,6 +289,7 @@ Replace generic OpenAI-compatible approach with direct provider integrations for
 Convert skill tools from direct agent registration to reusable FunctionToolset.
 
 **Tasks:**
+
 - Create `src/skill_toolset.py` with FunctionToolset containing all three skill tools
 - Update `src/agent.py` to use toolsets parameter instead of @tool decorators
 - Remove tool decorator functions from `src/agent.py` (keep HTTP tools as direct registrations)
@@ -275,6 +301,7 @@ Convert skill tools from direct agent registration to reusable FunctionToolset.
 Add Logfire instrumentation with graceful fallback when token not available.
 
 **Tasks:**
+
 - Add logfire dependency to `pyproject.toml` dev dependencies
 - Update `src/settings.py` with optional Logfire fields
 - Add conditional Logfire initialization to `src/agent.py` (only if token present)
@@ -286,12 +313,14 @@ Add Logfire instrumentation with graceful fallback when token not available.
 Build comprehensive evaluation framework with YAML datasets and custom evaluators using message inspection.
 
 **Key Architecture Decision**: Custom evaluators use **message inspection** to verify tool calls, NOT span trees. This means:
+
 - No Logfire dependency for evals
 - Access tool calls via `ctx.all_messages()` → iterate content → check `part.part_kind == 'tool-use'`
 - Inspect tool names via `part.tool_name` and arguments via `part.tool_input`
 - Fully functional for local development and CI/CD
 
 **Tasks:**
+
 - Add `pydantic-evals` to dev dependencies in `pyproject.toml`
 - Create evaluation directory structure (`tests/evals/`)
 - Write skill loading dataset YAML
@@ -305,6 +334,7 @@ Build comprehensive evaluation framework with YAML datasets and custom evaluator
 Create automated scripts for testing agent behavior and running full validation pipeline.
 
 **Tasks:**
+
 - Create scripts directory structure
 - Write interactive agent testing script
 - Write skill validation script
@@ -317,6 +347,7 @@ Create automated scripts for testing agent behavior and running full validation 
 Update all documentation, ensure consistency, and verify complete functionality.
 
 **Tasks:**
+
 - Update `README.md` with UV setup, provider switching, eval running
 - Update `.env.example` with comprehensive comments
 - Add CHANGELOG.md documenting all changes
@@ -382,6 +413,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: Add provider selection and provider-specific configuration fields
 - **CHANGES**:
+
   ```python
   from typing import Optional, Literal
 
@@ -401,6 +433,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
       description="App title for OpenRouter tracking (optional)"
   )
   ```
+
 - **PATTERN**: src/settings.py:13-47 Pydantic Settings pattern
 - **IMPORTS**: Add `from typing import Literal, Optional` if not present
 - **VALIDATE**: `uv run python -c "from src.settings import load_settings; s = load_settings(); print(s.llm_provider)"`
@@ -409,6 +442,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: Replace generic OpenAI-compatible approach with three provider-specific factory functions
 - **STRUCTURE**:
+
   ```python
   """Enhanced provider support with direct integrations."""
 
@@ -457,6 +491,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
   # Keep get_model_info and validate_llm_configuration functions
   ```
+
 - **PATTERN**: src/providers.py:1-62 structure
 - **IMPORTS**: Import OpenRouterModel and OpenRouterProvider
 - **GOTCHA**: Ollama requires api_key parameter but doesn't use it - pass 'ollama' string
@@ -466,6 +501,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: Reorganize current .env to match new provider structure
 - **CHANGES**:
+
   ```bash
   # Provider Selection
   LLM_PROVIDER=openrouter
@@ -491,6 +527,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
   LOGFIRE_SERVICE_NAME=skill-agent
   LOGFIRE_ENVIRONMENT=development
   ```
+
 - **PATTERN**: Keep existing key-value format
 - **VALIDATE**: `uv run python -m src.cli` (agent should start and work)
 
@@ -498,6 +535,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: Create comprehensive example showing all three provider configurations
 - **CONTENT**:
+
   ```bash
   # =============================================================================
   # PROVIDER SELECTION - Choose one: openrouter, openai, or ollama
@@ -554,6 +592,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
   LOGFIRE_SERVICE_NAME=skill-agent
   LOGFIRE_ENVIRONMENT=development
   ```
+
 - **PATTERN**: Comprehensive comments explaining each section
 - **VALIDATE**: Copy to new `.env` file and test each provider configuration
 
@@ -572,6 +611,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: Create new file with all three skill tools in a FunctionToolset
 - **CONTENT**:
+
   ```python
   """Skill tools as a reusable FunctionToolset for progressive disclosure."""
 
@@ -653,6 +693,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
       """
       return await list_skill_files(ctx, skill_name, directory)
   ```
+
 - **PATTERN**: src/agent.py:54-122 tool decorator pattern
 - **IMPORTS**: From pydantic_ai.toolsets import FunctionToolset
 - **VALIDATE**: `uv run python -c "from src.skill_toolset import skill_tools; print(f'Tools in set: {len(skill_tools._tools)}')"`
@@ -661,6 +702,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: Replace individual tool decorators with toolset registration, keep HTTP tools as direct registrations
 - **CHANGES**:
+
   ```python
   # At top, add import:
   from src.skill_toolset import skill_tools
@@ -682,6 +724,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
   # @skill_agent.tool async def http_get_tool(...)
   # @skill_agent.tool async def http_post_tool(...)
   ```
+
 - **PATTERN**: src/agent.py:21-25 agent creation
 - **IMPORTS**: Add `from src.skill_toolset import skill_tools`
 - **GOTCHA**: Keep @skill_agent.system_prompt decorator - it's not a tool, it's a system prompt generator
@@ -751,6 +794,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: Add Logfire instrumentation at module level with graceful fallback when token not present
 - **CHANGES** (add at top of file, after imports, before agent creation):
+
   ```python
   # After existing imports, add:
   import logfire
@@ -784,6 +828,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
   # Continue with rest of file (agent creation, etc.)
   ```
+
 - **PATTERN**: Conditional initialization based on settings
 - **IMPORTS**: Add `import logfire` at top
 - **GOTCHA**: Use `send_to_logfire='if-token-present'` for graceful degradation
@@ -820,7 +865,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 - **PATTERN**: pyproject.toml:17-24
 - **VALIDATE**: `uv sync` (should install pydantic-evals)
 
-#### CREATE tests/evals/__init__.py
+#### CREATE tests/evals/**init**.py
 
 - **IMPLEMENT**: Empty package initialization file
 - **CONTENT**: `# Evaluation package`
@@ -830,6 +875,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: YAML dataset for verifying agent loads correct skills
 - **CONTENT**:
+
   ```yaml
   name: skill_loading_verification
   description: Verify agent correctly loads skills based on user requests
@@ -874,6 +920,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
     - IsInstance: str
     - MaxDuration: 15.0
   ```
+
 - **PATTERN**: YAML dataset format from Pydantic Evals docs
 - **VALIDATE**: `uv run python -c "from pydantic_evals import Dataset; d = Dataset.from_file('tests/evals/skill_loading.yaml'); print(f'{len(d.cases)} cases loaded')"`
 
@@ -881,6 +928,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: YAML dataset for LLM-as-judge evaluation of response quality
 - **CONTENT**:
+
   ```yaml
   name: response_quality_assessment
   description: LLM-as-judge evaluation for response quality
@@ -912,6 +960,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
   evaluators:
     - IsInstance: str
   ```
+
 - **PATTERN**: LLM-as-judge format from Pydantic Evals docs
 - **VALIDATE**: `uv run python -c "from pydantic_evals import Dataset; d = Dataset.from_file('tests/evals/response_quality.yaml'); print(f'{len(d.cases)} cases loaded')"`
 
@@ -919,6 +968,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: Custom evaluators for skill loading verification using message inspection
 - **CONTENT**:
+
   ```python
   """Custom evaluators for skill-based agent."""
 
@@ -1021,6 +1071,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
                   reason=f'Missing keywords: {", ".join(missing)}'
               )
   ```
+
 - **PATTERN**: tests/test_skill_loader.py dataclass pattern for test helpers
 - **IMPORTS**: From pydantic_evals.evaluators (only need Evaluator, EvaluatorContext, EvaluationReason)
 - **GOTCHA**: Access tool calls via `ctx.all_messages()` → iterate content → check `part.part_kind == 'tool-use'` → inspect `part.tool_name` and `part.tool_input`
@@ -1031,6 +1082,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: Script to run all evaluations and report results
 - **CONTENT**:
+
   ```python
   """Run evaluation suite for skill-based agent."""
 
@@ -1128,6 +1180,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
       exit_code = asyncio.run(run_evals(args.dataset, args.verbose))
       exit(exit_code)
   ```
+
 - **PATTERN**: tests/test_agent.py async test patterns
 - **IMPORTS**: Standard asyncio and argparse patterns
 - **VALIDATE**: `uv run python -m tests.evals.run_evals --help` (should show usage)
@@ -1151,7 +1204,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 ### Phase 6: Validation Scripts & End-to-End Testing
 
-#### CREATE scripts/__init__.py
+#### CREATE scripts/**init**.py
 
 - **IMPLEMENT**: Empty package initialization
 - **CONTENT**: `# Validation scripts package`
@@ -1161,6 +1214,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: Script for interactive agent testing with predefined queries
 - **CONTENT**:
+
   ```python
   """Interactive script to test agent with different skill scenarios."""
 
@@ -1248,6 +1302,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
   if __name__ == '__main__':
       asyncio.run(main())
   ```
+
 - **PATTERN**: src/cli.py Rich console patterns
 - **IMPORTS**: From rich.console import Console, Panel
 - **VALIDATE**: `uv run python -m scripts.test_agent`
@@ -1256,6 +1311,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: Script to validate skill structure and content
 - **CONTENT**:
+
   ```python
   """Validate skill structure and content."""
 
@@ -1344,6 +1400,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
   if __name__ == '__main__':
       exit(main())
   ```
+
 - **PATTERN**: Rich table formatting
 - **IMPORTS**: From rich.table import Table
 - **VALIDATE**: `uv run python -m scripts.validate_skills`
@@ -1352,6 +1409,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: Master script that runs all validation steps
 - **CONTENT**:
+
   ```python
   """Run complete validation pipeline: tests → evals → skill validation → agent tests."""
 
@@ -1426,6 +1484,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
   if __name__ == '__main__':
       sys.exit(main())
   ```
+
 - **PATTERN**: subprocess for running commands
 - **IMPORTS**: import subprocess, sys
 - **VALIDATE**: `uv run python -m scripts.run_full_validation`
@@ -1445,11 +1504,14 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: Update README with all new features, UV usage, provider switching, evals
 - **CHANGES**:
-  ```markdown
+
+  ````markdown
   # Add to Prerequisites section:
+
   - [UV](https://docs.astral.sh/uv/) - Fast Python package manager
 
   # Update Installation section:
+
   1. Clone the repository
   2. Install UV (if not already installed):
      - macOS/Linux: `curl -LsSf https://astral.sh/uv/install.sh | sh`
@@ -1458,18 +1520,22 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
   4. Configure environment: Copy `.env.example` to `.env` and set your API key
 
   # Add Provider Configuration section:
+
   ## Switching LLM Providers
 
   The agent supports three LLM providers. Configure via `.env`:
 
   **OpenRouter (Recommended):**
+
   ```bash
   LLM_PROVIDER=openrouter
   LLM_API_KEY=sk-or-v1-your-key
   LLM_MODEL=anthropic/claude-haiku-4.5
   ```
+  ````
 
   **OpenAI:**
+
   ```bash
   LLM_PROVIDER=openai
   LLM_API_KEY=sk-proj-your-key
@@ -1477,6 +1543,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
   ```
 
   **Ollama (Local):**
+
   ```bash
   LLM_PROVIDER=ollama
   LLM_API_KEY=ollama
@@ -1485,6 +1552,7 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
   ```
 
   # Add Testing & Validation section:
+
   ## Running Tests
 
   ```bash
@@ -1526,16 +1594,20 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
   ```
 
   # Add Logfire section:
+
   ## Observability with Logfire (Optional)
 
   Enable Logfire for production monitoring:
-
   1. Get Logfire token: `logfire auth`
   2. Set in `.env`: `LOGFIRE_TOKEN=your-token`
   3. Run agent - traces appear at https://logfire.pydantic.dev
 
   Without token, Logfire is disabled and agent works normally.
+
   ```
+
+  ```
+
 - **PATTERN**: README.md existing structure
 - **VALIDATE**: Read through updated README and verify all commands work
 
@@ -1549,12 +1621,14 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
 
 - **IMPLEMENT**: Create changelog documenting all evolution changes
 - **CONTENT**:
+
   ```markdown
   # Changelog
 
   ## [Unreleased] - Agent Evolution
 
   ### Added
+
   - **UV Package Manager**: Complete migration to UV for dependency management
   - **Direct Provider Integrations**: OpenRouter, OpenAI, and Ollama with provider-specific features
   - **Tool Sets**: Skill tools now in reusable `FunctionToolset` for modularity
@@ -1563,17 +1637,20 @@ IMPORTANT: Execute every task in order, top to bottom. Each task is atomic and i
   - **Optional Logfire**: Graceful degradation when Logfire token not available
 
   ### Changed
+
   - Replaced generic OpenAI-compatible provider with direct integrations
   - Migrated from pip to UV for all package operations
   - Refactored skill tools from direct registration to Tool Set architecture
   - Updated documentation for UV-based workflows
 
   ### Improved
+
   - Provider switching now uses proper direct integrations
   - Testing infrastructure with evals and validation scripts
   - Documentation with comprehensive examples
   - Error handling for missing Logfire token
   ```
+
 - **PATTERN**: Keep-a-Changelog format
 - **VALIDATE**: Review for completeness
 
@@ -1605,6 +1682,7 @@ Based on pytest framework with async support configured in pyproject.toml.
 **Pattern**: Use `tmp_path` fixture for file system operations, mock dependencies with dataclasses
 
 **Example Test Structure**:
+
 ```python
 @pytest.mark.asyncio
 async def test_function_name(self, tmp_path: Path) -> None:
@@ -1626,6 +1704,7 @@ async def test_function_name(self, tmp_path: Path) -> None:
 **Pattern**: Use real SkillLoader with actual skills directory, test full tool execution flow
 
 **Example Test Structure**:
+
 ```python
 @pytest.mark.asyncio
 async def test_agent_workflow(self) -> None:
@@ -1649,6 +1728,7 @@ async def test_agent_workflow(self) -> None:
 **No Logfire Required**: Evaluators access tool calls via `ctx.all_messages()` and inspect `part.part_kind`, `part.tool_name`, and `part.tool_input`
 
 **Example Eval Dataset**:
+
 ```yaml
 cases:
   - name: weather_skill_loading
@@ -1662,6 +1742,7 @@ evaluators:
 ```
 
 **Example Custom Evaluator** (message inspection):
+
 ```python
 def evaluate(self, ctx: EvaluatorContext) -> EvaluationReason:
     messages = ctx.all_messages()
@@ -1676,15 +1757,18 @@ def evaluate(self, ctx: EvaluatorContext) -> EvaluationReason:
 ### Edge Cases
 
 **Security Testing**:
+
 - Directory traversal prevention (tests/test_skill_tools.py:159-176)
 - Path validation for file access
 
 **Error Handling**:
+
 - Missing skills (load_skill with non-existent skill)
 - Missing files (read_skill_file with invalid path)
 - Uninitialized dependencies (skill_loader is None)
 
 **Content Validation**:
+
 - YAML frontmatter parsing with malformed input
 - SKILL.md without frontmatter
 - Empty skill directories
@@ -1853,6 +1937,7 @@ LOGFIRE_TOKEN= uv run python -m src.cli
 ## COMPLETION CHECKLIST
 
 ### Phase 1: UV Migration
+
 - [ ] `.python-version` created
 - [ ] `pyproject.toml` updated (dev deps consolidated)
 - [ ] `uv sync` successful
@@ -1860,6 +1945,7 @@ LOGFIRE_TOKEN= uv run python -m src.cli
 - [ ] All UV validation commands pass
 
 ### Phase 2: Provider Integration
+
 - [ ] `src/settings.py` updated with provider fields
 - [ ] `src/providers.py` rewritten with direct integrations
 - [ ] `.env` reorganized for current provider
@@ -1868,6 +1954,7 @@ LOGFIRE_TOKEN= uv run python -m src.cli
 - [ ] Provider switching verified
 
 ### Phase 3: Tool Sets
+
 - [ ] `src/skill_toolset.py` created with FunctionToolset
 - [ ] `src/agent.py` updated to use toolsets
 - [ ] Tool decorators removed from agent.py
@@ -1875,6 +1962,7 @@ LOGFIRE_TOKEN= uv run python -m src.cli
 - [ ] Existing tests pass
 
 ### Phase 4: Logfire
+
 - [ ] `pyproject.toml` includes logfire dependency
 - [ ] `src/settings.py` has Logfire fields
 - [ ] `src/agent.py` has conditional Logfire init
@@ -1883,6 +1971,7 @@ LOGFIRE_TOKEN= uv run python -m src.cli
 - [ ] Agent works with Logfire token (if available)
 
 ### Phase 5: Evaluation System
+
 - [ ] `pyproject.toml` includes pydantic-evals
 - [ ] `tests/evals/` directory created
 - [ ] `skill_loading.yaml` dataset created
@@ -1892,6 +1981,7 @@ LOGFIRE_TOKEN= uv run python -m src.cli
 - [ ] Evals run successfully
 
 ### Phase 6: Validation Scripts
+
 - [ ] `scripts/` directory created
 - [ ] `test_agent.py` interactive script created
 - [ ] `validate_skills.py` validation script created
@@ -1900,6 +1990,7 @@ LOGFIRE_TOKEN= uv run python -m src.cli
 - [ ] Full validation pipeline passes
 
 ### Phase 7: Documentation
+
 - [ ] `README.md` comprehensively updated
 - [ ] `.env.example` complete and documented
 - [ ] `CHANGELOG.md` created
@@ -1907,6 +1998,7 @@ LOGFIRE_TOKEN= uv run python -m src.cli
 - [ ] Code cleaned up (no unused imports, debug code)
 
 ### Final Validation
+
 - [ ] `uv run python -m scripts.run_full_validation` passes
 - [ ] Agent runs with weather queries
 - [ ] Agent runs with code review queries

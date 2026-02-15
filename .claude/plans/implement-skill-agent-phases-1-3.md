@@ -27,6 +27,7 @@ AI agents face context window limitations when including large reference documen
 ## Solution Statement
 
 Implement a three-level progressive disclosure system:
+
 - **Level 1**: Minimal skill metadata in system prompt (~100 tokens/skill)
 - **Level 2**: Full instructions loaded via `load_skill()` tool when needed
 - **Level 3**: Specific resources loaded via `read_skill_file()` only when referenced
@@ -92,12 +93,14 @@ The system uses YAML frontmatter in `SKILL.md` files for metadata, with Pydantic
 ### Patterns to Follow
 
 **Naming Conventions:**
+
 - Classes: PascalCase (`SkillLoader`, `SkillMetadata`, `AgentDependencies`)
 - Functions: snake_case (`load_skill`, `read_skill_file`, `discover_skills`)
 - Variables: snake_case (`skill_loader`, `skill_metadata`, `skill_path`)
 - Constants: UPPER_SNAKE_CASE (`MAIN_SYSTEM_PROMPT`)
 
 **Error Handling (from examples/tools.py:119-128):**
+
 ```python
 try:
     # Operation
@@ -110,6 +113,7 @@ except Exception as e:
 ```
 
 **Pydantic Model Pattern (from examples/tools.py:15-24):**
+
 ```python
 class SkillMetadata(BaseModel):
     """Model description."""
@@ -119,6 +123,7 @@ class SkillMetadata(BaseModel):
 ```
 
 **Dataclass Pattern (from examples/dependencies.py:14-27):**
+
 ```python
 @dataclass
 class AgentDependencies:
@@ -129,6 +134,7 @@ class AgentDependencies:
 ```
 
 **Async Tool Pattern (from examples/agent.py:28-46):**
+
 ```python
 @agent.tool
 async def tool_name(
@@ -149,6 +155,7 @@ async def tool_name(
 ```
 
 **Logging Pattern:**
+
 ```python
 logger = logging.getLogger(__name__)
 logger.info(f"operation_completed: key={value}")
@@ -163,6 +170,7 @@ logger.exception(f"operation_error: error={str(e)}")  # Includes traceback
 ### Phase 1: Project Foundation & Skill Infrastructure
 
 **Tasks:**
+
 - Initialize project with uv and pyproject.toml
 - Create SkillMetadata Pydantic model with YAML frontmatter fields
 - Implement SkillLoader class for skill discovery and metadata parsing
@@ -172,6 +180,7 @@ logger.exception(f"operation_error: error={str(e)}")  # Includes traceback
 ### Phase 2: Progressive Disclosure Tools
 
 **Tasks:**
+
 - Implement `load_skill()` for Level 2 disclosure (full instructions)
 - Implement `read_skill_file()` for Level 3 disclosure (resources)
 - Implement `list_skill_files()` for resource discovery
@@ -181,6 +190,7 @@ logger.exception(f"operation_error: error={str(e)}")  # Includes traceback
 ### Phase 3: Agent Integration
 
 **Tasks:**
+
 - Create skill_agent with dynamic system prompt
 - Register all skill tools with agent
 - Update CLI to use agent
@@ -271,6 +281,7 @@ warn_return_any = true
 - **VALIDATE**: File exists and contains required entries
 
 Add these entries:
+
 ```
 # Virtual environments
 .venv/
@@ -329,6 +340,7 @@ htmlcov/
 - **VALIDATE**: `uv run python -c "from src.skill_loader import SkillLoader, SkillMetadata; print('OK')"`
 
 **SkillMetadata Model:**
+
 ```python
 class SkillMetadata(BaseModel):
     """Skill metadata from YAML frontmatter."""
@@ -341,6 +353,7 @@ class SkillMetadata(BaseModel):
 ```
 
 **SkillLoader Class:**
+
 ```python
 class SkillLoader:
     """Loads and manages skills from filesystem."""
@@ -396,6 +409,7 @@ class AgentDependencies:
 - **VALIDATE**: `uv run pytest tests/test_skill_loader.py -v`
 
 **Test Cases:**
+
 1. `test_skill_metadata_model_validation` - Valid SkillMetadata creation
 2. `test_skill_metadata_missing_required_fields` - ValidationError for missing name/description
 3. `test_skill_loader_discovers_skills` - Discover skills from directory
@@ -449,6 +463,7 @@ async def list_skill_files(
 - **VALIDATE**: `uv run pytest tests/test_skill_tools.py -v`
 
 **Test Cases:**
+
 1. `test_load_skill_returns_instructions` - Load valid skill content
 2. `test_load_skill_not_found` - Error message for missing skill
 3. `test_read_skill_file_valid` - Read file from skill directory
@@ -468,6 +483,7 @@ async def list_skill_files(
 - **VALIDATE**: `uv run python -c "from src.agent import skill_agent; print('OK')"`
 
 **Agent Structure:**
+
 ```python
 class AgentState(BaseModel):
     """Minimal shared state for skill agent."""
@@ -542,10 +558,12 @@ When a user asks about weather:
 ## Examples
 
 ### Example 1: Simple Query
+
 User asks: "What's the weather in New York?"
 Response: Provide current weather conditions for New York City.
 
 ### Example 2: Temperature Query
+
 User asks: "How hot is it in Miami?"
 Response: Provide temperature information for Miami.
 
@@ -563,7 +581,7 @@ For a full implementation, integrate with a weather API like OpenWeatherMap.
 - **LOCATION**: `skills/weather/references/api_reference.md`
 - **VALIDATE**: File exists at path
 
-```markdown
+````markdown
 # Weather API Reference
 
 This document provides API documentation for weather data retrieval.
@@ -598,13 +616,15 @@ The weather skill can integrate with weather APIs to provide real-time data.
   ]
 }
 ```
+````
 
 ## Error Handling
 
 - **404**: City not found
 - **401**: Invalid API key
 - **429**: Rate limit exceeded
-```
+
+````
 
 ---
 
@@ -654,7 +674,7 @@ LLM_BASE_URL=https://openrouter.ai/api/v1
 SKILLS_DIR=skills
 APP_ENV=development
 LOG_LEVEL=INFO
-```
+````
 
 ---
 
@@ -680,6 +700,7 @@ LOG_LEVEL=INFO
 ### Unit Tests
 
 **test_skill_loader.py** - SkillLoader functionality:
+
 - Model validation (SkillMetadata)
 - Skill discovery from filesystem
 - YAML frontmatter parsing
@@ -687,6 +708,7 @@ LOG_LEVEL=INFO
 - Error handling for malformed files
 
 **test_skill_tools.py** - Progressive disclosure tools:
+
 - load_skill with valid/invalid skills
 - read_skill_file with valid paths
 - read_skill_file security (directory traversal prevention)
@@ -696,6 +718,7 @@ LOG_LEVEL=INFO
 ### Integration Tests
 
 Manual validation via CLI:
+
 - Full conversation flow with skill loading
 - Level 2 disclosure (load_skill)
 - Level 3 disclosure (read_skill_file)
@@ -776,6 +799,7 @@ uv run python -m src.cli
 ```
 
 **Manual Test Script:**
+
 1. Verify welcome message appears
 2. Type: "hi" - Agent should respond conversationally
 3. Type: "What skills do you have?" - Agent should list weather skill
@@ -815,7 +839,7 @@ uv run python -m src.cli
 - [ ] src/agent.py implemented with skill_agent and tools
 - [ ] tests/test_skill_loader.py created with all test cases
 - [ ] tests/test_skill_tools.py created with all test cases
-- [ ] tests/__init__.py created
+- [ ] tests/**init**.py created
 - [ ] skills/weather/SKILL.md created
 - [ ] skills/weather/references/api_reference.md created
 - [ ] src/cli.py updated with agent integration
@@ -841,23 +865,25 @@ uv run python -m src.cli
 
 ### Key Files Reference
 
-| File | Purpose | Lines of Interest |
-|------|---------|-------------------|
-| examples/dependencies.py | AgentDependencies pattern | 14-82 |
-| examples/agent.py | Agent + tool registration | 21-46 |
-| examples/tools.py | Async tool functions | 27-128 |
-| examples/cli.py | Streaming + Rich UI | 61-157 |
-| .claude/PRD.md | Complete build order | 603-780 |
+| File                     | Purpose                   | Lines of Interest |
+| ------------------------ | ------------------------- | ----------------- |
+| examples/dependencies.py | AgentDependencies pattern | 14-82             |
+| examples/agent.py        | Agent + tool registration | 21-46             |
+| examples/tools.py        | Async tool functions      | 27-128            |
+| examples/cli.py          | Streaming + Rich UI       | 61-157            |
+| .claude/PRD.md           | Complete build order      | 603-780           |
 
 ### Estimated Confidence Score: 9/10
 
 High confidence due to:
+
 - Clear patterns from examples/ reference code
 - Well-documented PRD with complete specifications
 - Simpler implementation than reference (no database)
 - Comprehensive validation commands at each step
 
 Risk factors:
+
 - Pydantic AI version compatibility (use >=0.0.30)
 - Agent.iter() API may vary slightly between versions
 - User environment setup (API keys, Python version)

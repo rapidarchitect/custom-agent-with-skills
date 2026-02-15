@@ -25,16 +25,19 @@ Academic papers use technical language. Match it:
 
 **Phrase Searching**
 Use quotes for exact phrases (when supported):
+
 - `"attention is all you need"` - finds exact phrase
 - `transformer attention mechanism` - finds papers with all terms
 
 **Combining Concepts**
 Include multiple related terms:
+
 - `"large language models" OR "LLMs"`
 - `BERT transformer NLP`
 
 **Field-Specific Searches**
 Target specific areas with fieldsOfStudy:
+
 - Computer Science papers: `fieldsOfStudy=Computer Science`
 - Medical research: `fieldsOfStudy=Medicine`
 - Cross-disciplinary: search multiple fields
@@ -45,17 +48,18 @@ Target specific areas with fieldsOfStudy:
 
 ### By Time Period
 
-| Use Case | Year Parameter |
-|----------|----------------|
-| Latest research | `year=2024` |
-| Recent 3 years | `year=2022-2024` |
+| Use Case        | Year Parameter   |
+| --------------- | ---------------- |
+| Latest research | `year=2024`      |
+| Recent 3 years  | `year=2022-2024` |
 | Decade overview | `year=2015-2024` |
-| Classic papers | `year=1990-2000` |
+| Classic papers  | `year=1990-2000` |
 
 ### By Impact
 
 **High-Impact Papers**
 Use `minCitationCount` to find influential work:
+
 - Seminal papers: `minCitationCount=1000`
 - Established work: `minCitationCount=100`
 - Notable papers: `minCitationCount=50`
@@ -65,13 +69,13 @@ Use `minCitationCount` to find influential work:
 
 ### By Publication Type
 
-| Type | Description |
-|------|-------------|
-| `JournalArticle` | Peer-reviewed journal papers |
-| `Conference` | Conference proceedings |
-| `Review` | Literature reviews and surveys |
-| `Book` | Book chapters |
-| `Dataset` | Dataset papers |
+| Type             | Description                    |
+| ---------------- | ------------------------------ |
+| `JournalArticle` | Peer-reviewed journal papers   |
+| `Conference`     | Conference proceedings         |
+| `Review`         | Literature reviews and surveys |
+| `Book`           | Book chapters                  |
+| `Dataset`        | Dataset papers                 |
 
 **Pro tip**: Literature `Review` papers are great for understanding a field quickly.
 
@@ -173,6 +177,7 @@ When summarizing a research area:
 ### No Results Found
 
 If search returns nothing:
+
 1. Simplify the query (fewer terms)
 2. Remove year filters
 3. Try alternate terminology
@@ -182,6 +187,7 @@ If search returns nothing:
 ### Too Many Results
 
 If overwhelmed by results:
+
 1. Add `minCitationCount` filter
 2. Narrow year range
 3. Add `fieldsOfStudy` filter
@@ -191,6 +197,7 @@ If overwhelmed by results:
 ### User Asks About Very Recent Work
 
 Recent papers (< 1 year) have few citations:
+
 - Don't use `minCitationCount`
 - Look at author reputation instead
 - Check venue quality (top conferences)
@@ -199,6 +206,7 @@ Recent papers (< 1 year) have few citations:
 ### User Asks About Non-Academic Sources
 
 Semantic Scholar covers academic papers only. For:
+
 - Blog posts, news: Use web search
 - Patents: Use Google Patents
 - Technical reports: May be in S2 if archived on ArXiv
@@ -228,17 +236,20 @@ Semantic Scholar covers academic papers only. For:
 ## Top Venues by Field
 
 ### Computer Science / AI
+
 - NeurIPS, ICML, ICLR (machine learning)
 - ACL, EMNLP, NAACL (NLP)
 - CVPR, ICCV, ECCV (computer vision)
 - Nature Machine Intelligence, JMLR
 
 ### Medicine / Biology
+
 - Nature, Science, Cell
 - NEJM, Lancet, JAMA
 - Nature Medicine, Nature Biotechnology
 
 ### Physics
+
 - Physical Review Letters
 - Nature Physics
 - Science

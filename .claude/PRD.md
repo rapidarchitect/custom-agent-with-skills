@@ -25,12 +25,14 @@ The MVP will include a complete skill loader, progressive disclosure tools, a sk
 ### Primary Persona: Python AI Developer
 
 **Technical Level**: Intermediate to Advanced
+
 - Familiar with Python, async/await, type hints
 - Experience with LLM APIs and AI agent frameworks
 - Understanding of dependency injection patterns
 - Interest in building production-grade AI applications
 
 **Key Needs**:
+
 - Modular way to extend AI agent capabilities
 - Escape vendor lock-in from proprietary systems
 - Type-safe, testable agent architecture
@@ -38,6 +40,7 @@ The MVP will include a complete skill loader, progressive disclosure tools, a sk
 - Reusable skills across multiple projects
 
 **Pain Points**:
+
 - Context window limitations when including documentation
 - Difficulty managing complex agent prompts
 - Lack of modularity in agent systems
@@ -47,6 +50,7 @@ The MVP will include a complete skill loader, progressive disclosure tools, a sk
 ### Secondary Persona: Workshop Participant
 
 **Technical Level**: Intermediate Python developer
+
 - Basic understanding of AI/LLMs
 - Interest in learning agent development patterns
 - May be new to Pydantic AI framework
@@ -57,6 +61,7 @@ The MVP will include a complete skill loader, progressive disclosure tools, a sk
 ### In Scope
 
 #### ✅ Core Functionality
+
 - Skill discovery from filesystem directory structure
 - YAML frontmatter parsing for skill metadata
 - Progressive disclosure implementation (3 levels)
@@ -65,6 +70,7 @@ The MVP will include a complete skill loader, progressive disclosure tools, a sk
 - On-demand loading of skill resources (scripts, references, assets)
 
 #### ✅ Technical Implementation
+
 - SkillLoader class for discovery and management
 - Skill tools: `load_skill`, `read_skill_file`, `list_skill_files`
 - Enhanced AgentDependencies with skill context
@@ -73,16 +79,19 @@ The MVP will include a complete skill loader, progressive disclosure tools, a sk
 - Type-safe skill metadata models
 
 #### ✅ Demo Skills
+
 - Weather skill (simple API integration)
 - Code Review skill (advanced with extensive references)
 
 #### ✅ Integration
+
 - Interactive CLI with Rich formatting
 - Complete working example agent
 - Integration with Pydantic AI dependency injection
 - Settings management with Pydantic Settings
 
 #### ✅ Workshop Materials
+
 - Complete implementation with detailed comments
 - Working examples demonstrating each concept
 - Clear documentation of progressive disclosure pattern
@@ -90,6 +99,7 @@ The MVP will include a complete skill loader, progressive disclosure tools, a sk
 ### Out of Scope
 
 #### ❌ Advanced Features (Post-MVP)
+
 - Skill versioning and updates
 - Skill marketplace or registry
 - Skill dependencies and composition
@@ -98,6 +108,7 @@ The MVP will include a complete skill loader, progressive disclosure tools, a sk
 - Skill performance metrics and analytics
 
 #### ❌ Production Hardening
+
 - Comprehensive error recovery
 - Rate limiting for skill operations
 - Caching layer for skill content
@@ -105,12 +116,14 @@ The MVP will include a complete skill loader, progressive disclosure tools, a sk
 - Production deployment guides
 
 #### ❌ Additional Integrations
+
 - Database integration for skill usage tracking
 - Multi-agent skill sharing
 - Web UI for skill management
 - IDE plugins for skill development
 
 #### ❌ Extended Demo Skills
+
 - SQL Query Builder skill
 - File Analysis skill
 - Calculator skill
@@ -121,36 +134,36 @@ The MVP will include a complete skill loader, progressive disclosure tools, a sk
 ### Primary User Stories
 
 1. **As a Python developer**, I want to create modular skills for my AI agent, so that I can organize complex functionality into reusable components.
-   - *Example*: Create a "weather" skill once, use it in multiple agent projects
+   - _Example_: Create a "weather" skill once, use it in multiple agent projects
 
 2. **As an AI agent developer**, I want my agent to discover and use skills automatically, so that I don't have to manually manage which capabilities are available.
-   - *Example*: Agent sees skill metadata in system prompt and knows when to invoke weather skill
+   - _Example_: Agent sees skill metadata in system prompt and knows when to invoke weather skill
 
 3. **As a developer working with large reference docs**, I want to include comprehensive documentation without consuming context upfront, so that my agent can access details only when needed.
-   - *Example*: Code review skill has 50KB of best practices docs, but only loads specific sections when reviewing code
+   - _Example_: Code review skill has 50KB of best practices docs, but only loads specific sections when reviewing code
 
 4. **As a workshop participant**, I want to see working examples of progressive disclosure, so that I understand how to implement it in my own projects.
-   - *Example*: Run demo agent, see it load skill metadata, then full instructions, then specific reference files
+   - _Example_: Run demo agent, see it load skill metadata, then full instructions, then specific reference files
 
 5. **As a developer concerned about vendor lock-in**, I want skills that work with any LLM framework, so that I'm not tied to Claude's ecosystem.
-   - *Example*: Same skill works with Pydantic AI, LangChain, or custom agent implementations
+   - _Example_: Same skill works with Pydantic AI, LangChain, or custom agent implementations
 
 6. **As a type-safety advocate**, I want full Pydantic validation for skill structures, so that I catch errors at development time rather than runtime.
-   - *Example*: Invalid YAML frontmatter raises validation error with clear message
+   - _Example_: Invalid YAML frontmatter raises validation error with clear message
 
 7. **As an agent builder**, I want skills to be file-based and version-controlled, so that I can track changes and collaborate with teams.
-   - *Example*: Skills live in Git repo, changes are reviewed through PRs
+   - _Example_: Skills live in Git repo, changes are reviewed through PRs
 
 8. **As a developer**, I want clear examples of different skill complexity levels, so that I know how to structure simple vs. complex skills.
-   - *Example*: Weather skill shows simple pattern, Code Review skill shows advanced pattern
+   - _Example_: Weather skill shows simple pattern, Code Review skill shows advanced pattern
 
 ### Technical User Stories
 
 9. **As a Pydantic AI user**, I want skills to integrate seamlessly with dependency injection, so that I can access skill functionality in tools and system prompts.
-   - *Example*: `RunContext[AgentDependencies]` provides access to skill loader
+   - _Example_: `RunContext[AgentDependencies]` provides access to skill loader
 
 10. **As a developer debugging agent behavior**, I want to see which skills are loaded and when, so that I can understand the progressive disclosure flow.
-    - *Example*: CLI shows "Loading weather skill..." when agent invokes it
+    - _Example_: CLI shows "Loading weather skill..." when agent invokes it
 
 ## Core Architecture & Patterns
 
@@ -208,6 +221,7 @@ The MVP will include a complete skill loader, progressive disclosure tools, a sk
 ### Progressive Disclosure Flow
 
 **Level 1 - Discovery (Always Loaded)**
+
 ```
 System Prompt contains:
 ---
@@ -220,6 +234,7 @@ description: Review code for quality, security, and best practices.
 ```
 
 **Level 2 - Full Instructions (Loaded on Invocation)**
+
 ```python
 Agent decides: "User asked about weather, I need the weather skill"
 → Calls: load_skill("weather")
@@ -228,6 +243,7 @@ Agent decides: "User asked about weather, I need the weather skill"
 ```
 
 **Level 3 - Resources (Loaded on Demand)**
+
 ```python
 Agent reading weather instructions: "See references/api_reference.md for API docs"
 → Calls: read_skill_file("weather", "references/api_reference.md")
@@ -279,16 +295,19 @@ custom-skill-agent/
 ### Key Design Patterns
 
 **1. Dependency Injection Pattern**
+
 - `AgentDependencies` dataclass contains all injectable services
 - `RunContext[AgentDependencies]` provides type-safe access in tools
 - Dynamic system prompts use deps for runtime information
 
 **2. Progressive Disclosure Pattern**
+
 - Level 1: Metadata in system prompt (minimal tokens)
 - Level 2: Full instructions loaded via tool call
 - Level 3: Resources loaded via tool call only when referenced
 
 **3. Frontmatter + Body Pattern**
+
 ```markdown
 ---
 name: skill-name
@@ -301,6 +320,7 @@ Detailed instructions here...
 ```
 
 **4. Type-Safe Metadata Pattern**
+
 ```python
 class SkillMetadata(BaseModel):
     name: str
@@ -316,6 +336,7 @@ class SkillMetadata(BaseModel):
 **Purpose**: Demonstrate simple skill structure with API integration
 
 **Directory Structure**:
+
 ```
 skills/weather/
 ├── SKILL.md
@@ -326,6 +347,7 @@ skills/weather/
 ```
 
 **SKILL.md Frontmatter**:
+
 ```yaml
 ---
 name: weather
@@ -336,12 +358,14 @@ author: Workshop Team
 ```
 
 **Key Features**:
+
 - Current weather retrieval
 - Simple API integration example
 - Demonstrates Level 2 progressive disclosure (full instructions)
 - Shows how to reference scripts in skill instructions
 
 **Operations**:
+
 1. Get current weather for a location
 2. Parse and format weather data
 3. Handle API errors gracefully
@@ -351,6 +375,7 @@ author: Workshop Team
 **Purpose**: Demonstrate advanced skill with extensive reference materials
 
 **Directory Structure**:
+
 ```
 skills/code_review/
 ├── SKILL.md
@@ -364,6 +389,7 @@ skills/code_review/
 ```
 
 **SKILL.md Frontmatter**:
+
 ```yaml
 ---
 name: code_review
@@ -374,6 +400,7 @@ author: Workshop Team
 ```
 
 **Key Features**:
+
 - Multi-step review workflow
 - Extensive reference documentation (45KB+ total)
 - Demonstrates Level 3 progressive disclosure (resource loading)
@@ -381,6 +408,7 @@ author: Workshop Team
 - Multiple reference files for different aspects
 
 **Operations**:
+
 1. Analyze code structure
 2. Check against best practices
 3. Identify security issues
@@ -388,6 +416,7 @@ author: Workshop Team
 5. Generate review report
 
 **Progressive Disclosure Example**:
+
 - Level 1: Agent sees "code_review" in available skills
 - Level 2: User asks for code review → agent loads SKILL.md instructions
 - Level 3: Instructions say "Check references/security_checklist.md" → agent loads specific doc
@@ -395,29 +424,35 @@ author: Workshop Team
 ## Technology Stack
 
 ### Core Framework
+
 - **Pydantic AI** (latest): Agent framework with type safety
 - **Pydantic** v2: Data validation and settings management
 - **Python** 3.11+: Modern async/await, type hints
 
 ### LLM Integration
+
 - **OpenAI SDK**: For OpenAI-compatible providers
 - **Anthropic SDK**: Optional for direct Claude API access
 - Support for: OpenRouter, Ollama, Gemini, etc.
 
 ### CLI & UI
+
 - **Rich** (latest): Beautiful terminal formatting
 - **asyncio**: Async runtime for agent operations
 
 ### Development Tools
+
 - **UV**: Fast Python package manager
 - **pytest**: Testing framework
 - **pytest-asyncio**: Async test support
 
 ### Optional Dependencies
+
 - **PyYAML**: YAML frontmatter parsing
 - **python-dotenv**: Environment variable management
 
 ### Third-Party Integrations (Demo Skills)
+
 - **OpenWeatherMap API**: Weather skill demo (free tier)
 - No authentication required for MVP
 
@@ -426,11 +461,13 @@ author: Workshop Team
 ### Authentication & Authorization
 
 **MVP Scope**:
+
 - ✅ API key management for LLM providers
 - ✅ Environment variable configuration for sensitive data
 - ✅ Basic file path validation (prevent directory traversal)
 
 **Out of Scope**:
+
 - ❌ User authentication
 - ❌ Role-based access to skills
 - ❌ Skill execution permissions/sandboxing
@@ -439,6 +476,7 @@ author: Workshop Team
 ### Configuration Management
 
 **Environment Variables** (.env):
+
 ```bash
 # LLM Provider
 LLM_PROVIDER=openrouter
@@ -456,6 +494,7 @@ SKILLS_DIR=skills
 ```
 
 **Pydantic Settings**:
+
 ```python
 class Settings(BaseSettings):
     model_config = ConfigDict(
@@ -473,12 +512,14 @@ class Settings(BaseSettings):
 ### Security Considerations
 
 **In Scope**:
+
 - ✅ File path validation to prevent directory traversal
 - ✅ Skills must be within designated skills directory
 - ✅ API keys stored in environment variables only
 - ✅ No arbitrary code execution in MVP
 
 **Out of Scope** (Future):
+
 - ❌ Sandboxed skill execution
 - ❌ Skill code signing/verification
 - ❌ Rate limiting per skill
@@ -497,6 +538,7 @@ if not target_file.resolve().is_relative_to(skill.skill_path.resolve()):
 ### MVP Success Definition
 
 **The MVP is successful when a developer can**:
+
 1. Clone the repository and run the skill-based agent
 2. See the agent discover and use existing skills (weather, code_review)
 3. Create a new skill by following the pattern
@@ -506,35 +548,41 @@ if not target_file.resolve().is_relative_to(skill.skill_path.resolve()):
 ### Functional Requirements
 
 #### ✅ Skill Discovery
+
 - [ ] Agent discovers all skills in skills/ directory
 - [ ] Skill metadata appears in system prompt
 - [ ] Agent can list available skills to user
 
 #### ✅ Progressive Disclosure
+
 - [ ] Level 1: Metadata loaded on agent start (~100 tokens/skill)
 - [ ] Level 2: Full instructions loaded via load_skill() tool
 - [ ] Level 3: Resources loaded via read_skill_file() tool
 - [ ] Agent only loads content when actually needed
 
 #### ✅ Skill Tools
+
 - [ ] load_skill() returns full SKILL.md content
 - [ ] read_skill_file() loads specific resource files
 - [ ] list_skill_files() shows available resources
 - [ ] All tools have proper error handling
 
 #### ✅ Type Safety
+
 - [ ] SkillMetadata validates frontmatter structure
 - [ ] All tools use RunContext with typed dependencies
 - [ ] Pydantic Settings validates configuration
 - [ ] IDE provides autocomplete for skill operations
 
 #### ✅ Demo Skills
+
 - [ ] Weather skill successfully fetches weather data
 - [ ] Code review skill loads and uses reference materials
 - [ ] Skills demonstrate different complexity levels
 - [ ] Skills show progressive disclosure in action
 
 #### ✅ Integration
+
 - [ ] CLI runs and accepts user input
 - [ ] Agent responds using skills when appropriate
 - [ ] Rich formatting shows skill operations clearly
@@ -543,18 +591,21 @@ if not target_file.resolve().is_relative_to(skill.skill_path.resolve()):
 ### Quality Indicators
 
 **Code Quality**:
+
 - Type hints on all functions and classes
 - Google-style docstrings throughout
 - Clear separation of concerns
 - No circular dependencies
 
 **User Experience**:
+
 - CLI provides clear feedback during skill loading
 - Error messages are helpful and actionable
 - Skills work on first try with example .env
 - README provides clear setup instructions
 
 **Educational Value** (Workshop Context):
+
 - Code is well-commented explaining the "why"
 - Progressive disclosure pattern is clearly demonstrated
 - Examples show progression from simple to complex
@@ -776,8 +827,8 @@ This section lists every file and component that needs to be built, in order of 
 30. **`.gitignore`** (If not exists)
     - .env
     - .venv/
-    - __pycache__/
-    - *.pyc
+    - **pycache**/
+    - \*.pyc
     - .pytest_cache/
 
 31. **`LICENSE`** (Optional)
@@ -797,6 +848,7 @@ This section lists every file and component that needs to be built, in order of 
 **Goal**: Build the core skill loading and discovery system
 
 **Deliverables**:
+
 - ✅ SkillLoader class with discovery logic
 - ✅ SkillMetadata Pydantic model
 - ✅ YAML frontmatter parsing
@@ -805,6 +857,7 @@ This section lists every file and component that needs to be built, in order of 
 - ✅ Basic AgentDependencies with SkillLoader
 
 **Validation**:
+
 - Create dummy skill directory, verify discovery
 - Check metadata extraction is accurate
 - Confirm system prompt includes skill descriptions
@@ -816,6 +869,7 @@ This section lists every file and component that needs to be built, in order of 
 **Goal**: Implement the three skill tools for progressive disclosure
 
 **Deliverables**:
+
 - ✅ load_skill() tool (Level 2 disclosure)
 - ✅ read_skill_file() tool (Level 3 disclosure)
 - ✅ list_skill_files() tool (resource discovery)
@@ -825,6 +879,7 @@ This section lists every file and component that needs to be built, in order of 
 - ✅ Unit tests for all tools
 
 **Validation**:
+
 - Tools correctly load skill content
 - Security validation prevents directory traversal
 - Error messages are clear and helpful
@@ -836,6 +891,7 @@ This section lists every file and component that needs to be built, in order of 
 **Goal**: Build Pydantic AI agent with skill awareness
 
 **Deliverables**:
+
 - ✅ Agent definition with dynamic system prompt
 - ✅ @agent.system_prompt decorator implementation
 - ✅ Tool registration (@agent.tool decorators)
@@ -845,6 +901,7 @@ This section lists every file and component that needs to be built, in order of 
 - ✅ Integration tests with agent
 
 **Validation**:
+
 - Agent system prompt contains skill metadata
 - Agent can invoke skill tools successfully
 - Dynamic prompt updates when skills change
@@ -856,6 +913,7 @@ This section lists every file and component that needs to be built, in order of 
 **Goal**: Create working demo skills and interactive CLI
 
 **Deliverables**:
+
 - ✅ Weather skill (complete with SKILL.md, scripts, references)
 - ✅ Code review skill (with extensive reference materials)
 - ✅ Interactive CLI with Rich formatting
@@ -866,6 +924,7 @@ This section lists every file and component that needs to be built, in order of 
 - ✅ End-to-end tests
 
 **Validation**:
+
 - Run CLI, ask weather question, agent uses weather skill
 - Ask for code review, agent loads and uses references
 - CLI shows progressive disclosure happening
@@ -883,24 +942,28 @@ This section lists every file and component that needs to be built, in order of 
 ### Post-MVP Enhancements
 
 **Skill Management**:
+
 - Skill versioning (semantic versioning in frontmatter)
 - Skill update notifications
 - Skill dependency declarations
 - Skill composition (skills using other skills)
 
 **Performance & Optimization**:
+
 - Caching layer for frequently accessed skill content
 - Lazy loading optimization
 - Parallel skill discovery
 - Skill usage analytics
 
 **Developer Experience**:
+
 - CLI tool for scaffolding new skills
 - Skill validation and linting
 - IDE extension for skill development
 - Skill testing framework
 
 **Advanced Features**:
+
 - Remote skill loading from URLs/Git repos
 - Skill marketplace/registry
 - Encrypted skills for proprietary knowledge
@@ -909,16 +972,19 @@ This section lists every file and component that needs to be built, in order of 
 ### Integration Opportunities
 
 **Multi-Agent Systems**:
+
 - Skill sharing between agents
 - Agent-specific skill permissions
 - Skill handoff protocols
 
 **Framework Extensions**:
+
 - LangChain skill adapter
 - LlamaIndex skill integration
 - Haystack skill connector
 
 **Production Deployment**:
+
 - Skill hot-reloading in production
 - Skill A/B testing framework
 - Skill performance monitoring
@@ -927,16 +993,19 @@ This section lists every file and component that needs to be built, in order of 
 ### Advanced Demo Skills
 
 **SQL Query Builder**:
+
 - Complete SQL reference documentation
 - Query optimization guides
 - Database-specific patterns
 
 **File Analysis**:
+
 - Multi-format support (CSV, JSON, XML, etc.)
 - Analysis templates
 - Report generation
 
 **API Integration Generator**:
+
 - OpenAPI/Swagger spec parsing
 - Client code generation
 - API documentation loading
@@ -949,6 +1018,7 @@ This section lists every file and component that needs to be built, in order of 
 **Likelihood**: Medium
 
 **Mitigation**:
+
 - Implement skill caching after first discovery
 - Use lazy loading for skill metadata
 - Add async skill discovery for parallel processing
@@ -960,6 +1030,7 @@ This section lists every file and component that needs to be built, in order of 
 **Likelihood**: Medium
 
 **Mitigation**:
+
 - Provide clear, actionable skill descriptions in frontmatter
 - Include usage examples in SKILL.md
 - Test with multiple LLM providers to ensure compatibility
@@ -972,6 +1043,7 @@ This section lists every file and component that needs to be built, in order of 
 **Likelihood**: Low
 
 **Mitigation**:
+
 - Implement strict path validation using Path.resolve()
 - Whitelist approach: only skills/ directory accessible
 - Add comprehensive security tests
@@ -984,6 +1056,7 @@ This section lists every file and component that needs to be built, in order of 
 **Likelihood**: Medium
 
 **Mitigation**:
+
 - Pre-build all components, focus workshop on demonstration
 - Provide complete working code in repository
 - Create modular sections that can be skipped if needed
@@ -996,6 +1069,7 @@ This section lists every file and component that needs to be built, in order of 
 **Likelihood**: High
 
 **Mitigation**:
+
 - Provide fallback mock data for weather skill
 - Document API key acquisition clearly
 - Make weather API optional (skill works without it)
@@ -1007,12 +1081,14 @@ This section lists every file and component that needs to be built, in order of 
 ### Related Documentation
 
 **Research Sources**:
+
 - [Claude Skills Best Practices](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/best-practices)
 - [Anthropic: Equipping Agents with Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
 - [Pydantic AI Official Documentation](https://ai.pydantic.dev/)
 - [Progressive Disclosure Deep Dive](https://leehanchung.github.io/blogs/2025/10/26/claude-skills-deep-dive/)
 
 **Technical References**:
+
 - [Pydantic AI Dependencies](https://ai.pydantic.dev/dependencies/)
 - [Pydantic AI Tools](https://ai.pydantic.dev/tools/)
 - [Claude Code Skills Architecture](https://mikhail.io/2025/10/claude-code-skills/)
@@ -1020,6 +1096,7 @@ This section lists every file and component that needs to be built, in order of 
 ### Key Dependencies
 
 **Required**:
+
 - `pydantic-ai` - Agent framework
 - `pydantic` v2 - Data validation
 - `pydantic-settings` - Configuration management
@@ -1028,6 +1105,7 @@ This section lists every file and component that needs to be built, in order of 
 - `pyyaml` - YAML parsing
 
 **Optional**:
+
 - `openai` - OpenAI provider support
 - `anthropic` - Anthropic provider support
 - `pytest` - Testing
@@ -1087,10 +1165,12 @@ Step-by-step instructions for using this skill...
 ## Examples
 
 ### Example 1: Simple Use Case
+
 User asks: "..."
 Response: "..."
 
 ### Example 2: Complex Use Case
+
 User asks: "..."
 Response: "..."
 

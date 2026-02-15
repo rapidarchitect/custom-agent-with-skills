@@ -90,12 +90,12 @@ from src.services import AuthService
 
 ### File Length Guidelines
 
-| Component | Recommended Max Lines | Notes |
-|-----------|----------------------|-------|
-| Module/File | 300-500 | Split if exceeding |
-| Class | 200-300 | Consider extraction |
-| Function | 20-50 | Definitely split if > 50 |
-| Line length | 88-120 | Follow project standard |
+| Component   | Recommended Max Lines | Notes                    |
+| ----------- | --------------------- | ------------------------ |
+| Module/File | 300-500               | Split if exceeding       |
+| Class       | 200-300               | Consider extraction      |
+| Function    | 20-50                 | Definitely split if > 50 |
+| Line length | 88-120                | Follow project standard  |
 
 ---
 
@@ -193,16 +193,16 @@ SUPPORTED_FILE_TYPES = frozenset({"pdf", "doc", "txt"})
 
 ### Naming Convention Summary Table
 
-| Type | Convention | Example |
-|------|-----------|---------|
-| Variables | snake_case | `user_count`, `total_price` |
-| Functions | snake_case | `calculate_total()`, `get_user()` |
-| Classes | PascalCase | `UserService`, `DataProcessor` |
-| Constants | SCREAMING_SNAKE_CASE | `MAX_SIZE`, `API_KEY` |
-| Private | Leading underscore | `_internal_method()`, `_cache` |
-| Protected | Single underscore | `_helper_method()` |
-| Type variables | PascalCase | `T`, `KeyType`, `ValueType` |
-| Modules | snake_case | `user_service.py`, `data_utils.py` |
+| Type           | Convention           | Example                            |
+| -------------- | -------------------- | ---------------------------------- |
+| Variables      | snake_case           | `user_count`, `total_price`        |
+| Functions      | snake_case           | `calculate_total()`, `get_user()`  |
+| Classes        | PascalCase           | `UserService`, `DataProcessor`     |
+| Constants      | SCREAMING_SNAKE_CASE | `MAX_SIZE`, `API_KEY`              |
+| Private        | Leading underscore   | `_internal_method()`, `_cache`     |
+| Protected      | Single underscore    | `_helper_method()`                 |
+| Type variables | PascalCase           | `T`, `KeyType`, `ValueType`        |
+| Modules        | snake_case           | `user_service.py`, `data_utils.py` |
 
 ---
 
@@ -526,7 +526,7 @@ class UserService:
 
 ### Inline Comments
 
-Use sparingly and explain *why*, not *what*:
+Use sparingly and explain _why_, not _what_:
 
 ```python
 # Bad: Explains what (obvious from code)
@@ -585,12 +585,12 @@ def test_login_with_wrong_password_increments_failed_attempts():
 
 ### Test Coverage Guidelines
 
-| Component | Minimum Coverage | Priority Tests |
-|-----------|-----------------|----------------|
-| Business logic | 80-90% | Critical paths, edge cases |
-| API endpoints | 70-80% | Happy path, error responses |
-| Utilities | 90%+ | All exported functions |
-| Data models | 60-70% | Validation, serialization |
+| Component      | Minimum Coverage | Priority Tests              |
+| -------------- | ---------------- | --------------------------- |
+| Business logic | 80-90%           | Critical paths, edge cases  |
+| API endpoints  | 70-80%           | Happy path, error responses |
+| Utilities      | 90%+             | All exported functions      |
+| Data models    | 60-70%           | Validation, serialization   |
 
 ### Test Best Practices
 

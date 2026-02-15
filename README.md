@@ -92,6 +92,7 @@ uv run python -m src.cli
 ```
 
 You'll see a Rich-based interface where you can interact with the agent. Try asking:
+
 - "What's the weather in New York?"
 - "Find papers about machine learning"
 - "What can I make with chicken and garlic?"
@@ -272,6 +273,7 @@ Step-by-step instructions for using this skill...
 ## Examples
 
 ### Example 1
+
 User asks: "..."
 Response approach: ...
 ```
@@ -343,13 +345,13 @@ api_docs = await read_skill_file_tool(
 
 The agent has access to these tools:
 
-| Tool | Description |
-|------|-------------|
-| `load_skill_tool` | Load full instructions for a skill (Level 2) |
-| `read_skill_file_tool` | Read a file from a skill's directory (Level 3) |
-| `list_skill_files_tool` | List available files in a skill |
-| `http_get_tool` | Make HTTP GET requests |
-| `http_post_tool` | Make HTTP POST requests |
+| Tool                    | Description                                    |
+| ----------------------- | ---------------------------------------------- |
+| `load_skill_tool`       | Load full instructions for a skill (Level 2)   |
+| `read_skill_file_tool`  | Read a file from a skill's directory (Level 3) |
+| `list_skill_files_tool` | List available files in a skill                |
+| `http_get_tool`         | Make HTTP GET requests                         |
+| `http_post_tool`        | Make HTTP POST requests                        |
 
 ## Switching LLM Providers
 
@@ -441,4 +443,3 @@ Enable Logfire for production monitoring and debugging:
 3. Run agent - traces appear at https://logfire.pydantic.dev
 
 Without token, Logfire is disabled and agent works normally.
-

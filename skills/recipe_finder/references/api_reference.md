@@ -175,6 +175,7 @@ https://api.spoonacular.com
 ## Authentication
 
 All requests require `apiKey` parameter:
+
 ```
 ?apiKey=YOUR_API_KEY
 ```
@@ -189,20 +190,21 @@ All requests require `apiKey` parameter:
 
 Powerful search with many filters.
 
-| Parameter | Description |
-|-----------|-------------|
-| `query` | Search keywords |
-| `cuisine` | Cuisine type(s) |
-| `diet` | Diet type |
-| `intolerances` | Allergies/intolerances |
-| `type` | Meal type (main course, dessert, etc.) |
-| `maxReadyTime` | Max prep+cook time in minutes |
-| `minCalories` / `maxCalories` | Calorie range |
-| `number` | Number of results (1-100) |
-| `offset` | Pagination offset |
-| `addRecipeNutrition` | Include nutrition (costs more points) |
+| Parameter                     | Description                            |
+| ----------------------------- | -------------------------------------- |
+| `query`                       | Search keywords                        |
+| `cuisine`                     | Cuisine type(s)                        |
+| `diet`                        | Diet type                              |
+| `intolerances`                | Allergies/intolerances                 |
+| `type`                        | Meal type (main course, dessert, etc.) |
+| `maxReadyTime`                | Max prep+cook time in minutes          |
+| `minCalories` / `maxCalories` | Calorie range                          |
+| `number`                      | Number of results (1-100)              |
+| `offset`                      | Pagination offset                      |
+| `addRecipeNutrition`          | Include nutrition (costs more points)  |
 
 **Example:**
+
 ```
 https://api.spoonacular.com/recipes/complexSearch?query=pasta&diet=vegetarian&maxReadyTime=30&number=5&apiKey=KEY
 ```
@@ -213,14 +215,15 @@ https://api.spoonacular.com/recipes/complexSearch?query=pasta&diet=vegetarian&ma
 
 Find recipes using specific ingredients.
 
-| Parameter | Description |
-|-----------|-------------|
-| `ingredients` | Comma-separated ingredients |
-| `number` | Number of results |
-| `ranking` | 1=maximize used, 2=minimize missing |
-| `ignorePantry` | Ignore common pantry items |
+| Parameter      | Description                         |
+| -------------- | ----------------------------------- |
+| `ingredients`  | Comma-separated ingredients         |
+| `number`       | Number of results                   |
+| `ranking`      | 1=maximize used, 2=minimize missing |
+| `ignorePantry` | Ignore common pantry items          |
 
 **Example:**
+
 ```
 https://api.spoonacular.com/recipes/findByIngredients?ingredients=chicken,garlic,onion&number=5&apiKey=KEY
 ```
@@ -231,12 +234,13 @@ https://api.spoonacular.com/recipes/findByIngredients?ingredients=chicken,garlic
 
 Get random recipes.
 
-| Parameter | Description |
-|-----------|-------------|
-| `number` | How many recipes |
-| `tags` | Filter tags (vegetarian, dessert, etc.) |
+| Parameter | Description                             |
+| --------- | --------------------------------------- |
+| `number`  | How many recipes                        |
+| `tags`    | Filter tags (vegetarian, dessert, etc.) |
 
 **Example:**
+
 ```
 https://api.spoonacular.com/recipes/random?number=1&tags=vegetarian,main+course&apiKey=KEY
 ```
@@ -251,11 +255,12 @@ https://api.spoonacular.com/recipes/random?number=1&tags=vegetarian,main+course&
 
 Get full recipe details including nutrition.
 
-| Parameter | Description |
-|-----------|-------------|
+| Parameter          | Description                |
+| ------------------ | -------------------------- |
 | `includeNutrition` | Include detailed nutrition |
 
 **Example:**
+
 ```
 https://api.spoonacular.com/recipes/716429/information?includeNutrition=true&apiKey=KEY
 ```
@@ -309,36 +314,36 @@ Analyze a recipe's nutrition from ingredients.
 
 ### Diets
 
-| Value | Description |
-|-------|-------------|
-| `gluten free` | No gluten |
-| `ketogenic` | Keto diet (high fat, low carb) |
-| `vegetarian` | No meat |
-| `lacto-vegetarian` | Vegetarian + dairy |
-| `ovo-vegetarian` | Vegetarian + eggs |
-| `vegan` | No animal products |
-| `pescetarian` | Vegetarian + fish |
-| `paleo` | Paleo diet |
-| `primal` | Primal diet |
-| `low fodmap` | Low FODMAP |
-| `whole30` | Whole30 diet |
+| Value              | Description                    |
+| ------------------ | ------------------------------ |
+| `gluten free`      | No gluten                      |
+| `ketogenic`        | Keto diet (high fat, low carb) |
+| `vegetarian`       | No meat                        |
+| `lacto-vegetarian` | Vegetarian + dairy             |
+| `ovo-vegetarian`   | Vegetarian + eggs              |
+| `vegan`            | No animal products             |
+| `pescetarian`      | Vegetarian + fish              |
+| `paleo`            | Paleo diet                     |
+| `primal`           | Primal diet                    |
+| `low fodmap`       | Low FODMAP                     |
+| `whole30`          | Whole30 diet                   |
 
 ### Intolerances
 
-| Value | Description |
-|-------|-------------|
-| `dairy` | No milk products |
-| `egg` | No eggs |
-| `gluten` | No gluten |
-| `grain` | No grains |
-| `peanut` | No peanuts |
-| `seafood` | No seafood |
-| `sesame` | No sesame |
-| `shellfish` | No shellfish |
-| `soy` | No soy |
-| `sulfite` | No sulfites |
-| `tree nut` | No tree nuts |
-| `wheat` | No wheat |
+| Value       | Description      |
+| ----------- | ---------------- |
+| `dairy`     | No milk products |
+| `egg`       | No eggs          |
+| `gluten`    | No gluten        |
+| `grain`     | No grains        |
+| `peanut`    | No peanuts       |
+| `seafood`   | No seafood       |
+| `sesame`    | No sesame        |
+| `shellfish` | No shellfish     |
+| `soy`       | No soy           |
+| `sulfite`   | No sulfites      |
+| `tree nut`  | No tree nuts     |
+| `wheat`     | No wheat         |
 
 ---
 
@@ -350,22 +355,22 @@ african, american, british, cajun, caribbean, chinese, eastern european, europea
 
 ## Meal Types
 
-| Type | Description |
-|------|-------------|
-| `main course` | Entrees |
-| `side dish` | Side dishes |
-| `dessert` | Desserts |
-| `appetizer` | Starters |
-| `salad` | Salads |
-| `bread` | Breads |
-| `breakfast` | Breakfast items |
-| `soup` | Soups |
-| `beverage` | Drinks |
-| `sauce` | Sauces |
-| `marinade` | Marinades |
-| `fingerfood` | Finger foods |
-| `snack` | Snacks |
-| `drink` | Drinks |
+| Type          | Description     |
+| ------------- | --------------- |
+| `main course` | Entrees         |
+| `side dish`   | Side dishes     |
+| `dessert`     | Desserts        |
+| `appetizer`   | Starters        |
+| `salad`       | Salads          |
+| `bread`       | Breads          |
+| `breakfast`   | Breakfast items |
+| `soup`        | Soups           |
+| `beverage`    | Drinks          |
+| `sauce`       | Sauces          |
+| `marinade`    | Marinades       |
+| `fingerfood`  | Finger foods    |
+| `snack`       | Snacks          |
+| `drink`       | Drinks          |
 
 ---
 
@@ -373,14 +378,14 @@ african, american, british, cajun, caribbean, chinese, eastern european, europea
 
 The free tier has 150 points/day. Approximate costs:
 
-| Endpoint | Points |
-|----------|--------|
-| complexSearch | 1 |
-| findByIngredients | 1 |
-| random | 1 |
-| Recipe information | 1 |
-| Nutrition widget | 1 |
-| Analyze recipe | 1.5 |
+| Endpoint           | Points |
+| ------------------ | ------ |
+| complexSearch      | 1      |
+| findByIngredients  | 1      |
+| random             | 1      |
+| Recipe information | 1      |
+| Nutrition widget   | 1      |
+| Analyze recipe     | 1.5    |
 
 **Tip:** Use TheMealDB for basic searches to save Spoonacular points for nutrition queries.
 
@@ -388,23 +393,26 @@ The free tier has 150 points/day. Approximate costs:
 
 ## Error Responses
 
-| Code | Meaning |
-|------|---------|
-| 200 | Success |
-| 401 | Invalid API key |
-| 402 | Payment required (over quota) |
-| 404 | Not found |
-| 429 | Rate limit exceeded |
+| Code | Meaning                       |
+| ---- | ----------------------------- |
+| 200  | Success                       |
+| 401  | Invalid API key               |
+| 402  | Payment required (over quota) |
+| 404  | Not found                     |
+| 429  | Rate limit exceeded           |
 
 ---
 
 ## Building Recipe Image URLs
 
 ### TheMealDB
+
 Images are included in responses as `strMealThumb`.
 
 ### Spoonacular
+
 Build image URLs:
+
 ```
 https://spoonacular.com/recipeImages/{id}-312x231.jpg
 ```

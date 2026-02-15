@@ -1106,23 +1106,23 @@ def exclusive_create(path: Path, data: str) -> bool:
 
 ## Quick Reference: Antipattern Detection
 
-| Antipattern | Key Indicator | Severity |
-|-------------|---------------|----------|
-| God Class | 500+ lines, 20+ methods | High |
-| Spaghetti | 4+ nesting levels | High |
-| Copy-Paste | Same code 3+ places | Medium |
-| Magic Numbers | Unexplained literals | Medium |
-| Deep Nesting | Arrow-shaped code | Medium |
-| Premature Opt | Complex code without benchmarks | Low |
-| Over-Engineering | Abstractions for single use | Medium |
-| Poor Error Handling | Empty except, bare except | High |
-| Resource Leaks | Missing context managers | High |
-| Race Conditions | Shared mutable state | Critical |
-| Circular Dependencies | Import cycles | Medium |
-| Feature Envy | Class using other class more than self | Low |
-| Primitive Obsession | Using primitives instead of types | Low |
-| Long Parameters | 5+ function parameters | Medium |
-| Dead Code | Unreachable or unused code | Low |
+| Antipattern           | Key Indicator                          | Severity |
+| --------------------- | -------------------------------------- | -------- |
+| God Class             | 500+ lines, 20+ methods                | High     |
+| Spaghetti             | 4+ nesting levels                      | High     |
+| Copy-Paste            | Same code 3+ places                    | Medium   |
+| Magic Numbers         | Unexplained literals                   | Medium   |
+| Deep Nesting          | Arrow-shaped code                      | Medium   |
+| Premature Opt         | Complex code without benchmarks        | Low      |
+| Over-Engineering      | Abstractions for single use            | Medium   |
+| Poor Error Handling   | Empty except, bare except              | High     |
+| Resource Leaks        | Missing context managers               | High     |
+| Race Conditions       | Shared mutable state                   | Critical |
+| Circular Dependencies | Import cycles                          | Medium   |
+| Feature Envy          | Class using other class more than self | Low      |
+| Primitive Obsession   | Using primitives instead of types      | Low      |
+| Long Parameters       | 5+ function parameters                 | Medium   |
+| Dead Code             | Unreachable or unused code             | Low      |
 
 ---
 

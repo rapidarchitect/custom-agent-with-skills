@@ -3,33 +3,43 @@
 Run the following commands to set up and start the project locally:
 
 ## 1. Create Environment File
+
 ```bash
 cp .env.example .env
 ```
+
 Creates your local environment configuration from the example template.
 
 ## 2. Install Dependencies
+
 ```bash
 uv sync
 ```
+
 Installs all Python packages defined in pyproject.toml.
 
 ## 3. Start Database
+
 ```bash
 docker-compose up -d db
 ```
+
 Starts PostgreSQL 18 in a Docker container on port 5433.
 
 ## 4. Run Database Migrations
+
 ```bash
 uv run alembic upgrade head
 ```
+
 Applies all pending database migrations.
 
 ## 5. Start Development Server
+
 ```bash
 uv run uvicorn app.main:app --reload --port 8123
 ```
+
 Starts the FastAPI server with hot-reload on port 8123.
 
 ## 6. Validate Setup
@@ -55,6 +65,7 @@ Both should return `{"status":"healthy"}` responses.
 ## Cleanup
 
 To stop services:
+
 ```bash
 # Stop dev server: Ctrl+C
 # Stop database: docker-compose down

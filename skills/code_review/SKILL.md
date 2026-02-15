@@ -33,6 +33,7 @@ When conducting a code review, follow these steps in order:
 ### Step 1: Initial Code Analysis
 
 Read the code thoroughly and identify:
+
 - Primary purpose and functionality
 - Programming language and frameworks used
 - Overall structure and organization
@@ -41,9 +42,11 @@ Read the code thoroughly and identify:
 ### Step 2: Best Practices Check
 
 Evaluate the code against best practices. Load the best practices guide for comprehensive checks:
+
 - `references/best_practices.md` - Comprehensive coding standards and practices
 
 Key areas to check:
+
 - Naming conventions (variables, functions, classes)
 - Function design (single responsibility, proper parameters)
 - Error handling patterns
@@ -53,9 +56,11 @@ Key areas to check:
 ### Step 3: Security Review
 
 Check for security vulnerabilities. Load the security checklist for detailed guidance:
+
 - `references/security_checklist.md` - Security review checklist based on OWASP guidelines
 
 Key security areas:
+
 - Input validation and sanitization
 - Authentication and authorization
 - Injection vulnerabilities (SQL, command, etc.)
@@ -65,9 +70,11 @@ Key security areas:
 ### Step 4: Antipattern Detection
 
 Identify code smells and antipatterns. Load the antipatterns guide for reference:
+
 - `references/common_antipatterns.md` - Common antipatterns and how to fix them
 
 Common issues to look for:
+
 - God classes/functions
 - Deep nesting
 - Magic numbers and strings
@@ -122,6 +129,7 @@ Reference these files for detailed guidance during reviews:
 User asks: "Can you review this function?"
 
 Response approach:
+
 1. Load this skill's full instructions
 2. Analyze the provided code
 3. Check against best practices (load `references/best_practices.md` if needed)
@@ -133,6 +141,7 @@ Response approach:
 User asks: "Check this code for security vulnerabilities"
 
 Response approach:
+
 1. Load this skill's full instructions
 2. Load `references/security_checklist.md` for comprehensive security checks
 3. Systematically check each security category
@@ -144,6 +153,7 @@ Response approach:
 User asks: "I need a thorough code review of my authentication module"
 
 Response approach:
+
 1. Load this skill's full instructions
 2. Follow the complete multi-step workflow
 3. Load all three reference files as needed
