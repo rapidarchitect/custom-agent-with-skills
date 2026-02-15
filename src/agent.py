@@ -3,13 +3,15 @@
 import logging
 from pydantic_ai import Agent, RunContext
 from pydantic import BaseModel
-from typing import Optional
+from typing import Optional, Literal
+from functools import partial
 
 from src.providers import get_llm_model
 from src.dependencies import AgentDependencies
 from src.prompts import MAIN_SYSTEM_PROMPT
 from src.skill_toolset import skill_tools
 from src.http_tools import http_get, http_post
+from src.tavily_tools import tavily_search
 from src.settings import load_settings
 
 # Initialize settings
@@ -57,6 +59,49 @@ skill_agent = Agent(
     system_prompt="",  # Will be set dynamically via decorator
     toolsets=[skill_tools],  # Register skill toolset here
 )
+
+# Register Tavily search tool if API key is configured
+if _settings.tavily_api_key:
+    try:
+        # Create a tool wrapper with API key pre-injected
+        @skill_agent.tool
+        async def tavily_search_tool(
+            ctx: RunContext[AgentDependencies],
+            query: str,
+            search_depth: Literal["basic", "advanced"] = "basic",
+            topic: Literal["general", "news"] = "general",
+            time_range: Optional[Literal["day", "week", "month", "year"]] = None,
+        ) -> str:
+            """
+            Search the web using Tavily's AI-powered search engine.
+
+            This tool uses Tavily to find high-quality, research-optimized web content.
+            Unlike standard search engines, Tavily filters out ads and low-quality content,
+            focusing on authoritative sources.
+
+            Args:
+                ctx: Agent runtime context
+                query: Search query (e.g., "restaurant market size Miami 2025")
+                search_depth: "basic" (3-5 results) or "advanced" (10-15 results). Use "advanced" for research.
+                topic: "general" (all sources) or "news" (recent articles). Use "general" for market data.
+                time_range: Filter by date - "day", "week", "month", or "year". None = no time filter.
+
+            Returns:
+                JSON string with search results containing title, url, content, and score fields.
+            """
+            return await tavily_search(
+                query=query,
+                search_depth=search_depth,
+                topic=topic,
+                time_range=time_range,
+                api_key=_settings.tavily_api_key,
+            )
+
+        logger.info("tavily_search_tool_registered")
+    except Exception as e:
+        logger.warning(f"tavily_tool_registration_failed: {str(e)}")
+else:
+    logger.info("tavily_disabled: API key not provided")
 
 
 @skill_agent.system_prompt

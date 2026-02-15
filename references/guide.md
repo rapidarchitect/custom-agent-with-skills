@@ -53,6 +53,9 @@ SKILLS_DIR=skills
 # Application Settings
 APP_ENV=development
 LOG_LEVEL=INFO
+
+# Tavily Search API (Optional)
+TAVILY_API_KEY=tvly-xxx  # Get from https://app.tavily.com/home
 ```
 
 ### Basic Usage
@@ -258,6 +261,35 @@ cat > skills/calculator/references/conversions.md << 'EOF'
   EOF
 
 ````
+
+### Example: Skills with External APIs
+
+Skills utilizing external APIs should:
+
+1. **Document API requirements in references/**
+   - API function signature and parameters
+   - Best practices for query construction
+   - Response format and error handling
+   - Rate limits and usage guidelines
+
+2. **Handle API errors gracefully**
+   - Missing API key → clear setup instructions
+   - Rate limits → inform user of options
+   - No results → suggest alternatives
+
+3. **Provide clear examples of API usage**
+   - Show complete request/response cycles
+   - Include error scenarios
+   - Document expected data formats
+
+See `skills/michelino_marketing/` for complete implementation showing:
+- Tavily Search API integration
+- Conversational information gathering
+- Strategic query construction
+- Report synthesis from multiple searches
+- Comprehensive error handling
+
+
 
 **Test the skill:**
 ```bash

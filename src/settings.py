@@ -69,6 +69,12 @@ class Settings(BaseSettings):
         description="Environment (development, production, etc.)"
     )
 
+    # Tavily Search API (Optional)
+    tavily_api_key: Optional[str] = Field(
+        default=None,
+        description="Tavily API key for web search (optional)"
+    )
+
 
 def load_settings() -> Settings:
     """Load settings with proper error handling."""

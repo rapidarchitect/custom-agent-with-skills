@@ -140,6 +140,9 @@ SKILLS_DIR=skills
 # Application Settings
 APP_ENV=development
 LOG_LEVEL=INFO
+
+# Tavily Search API
+TAVILY_API_KEY=tvly-xxx  # Optional - for market research skill
 ```
 
 ### Pydantic Settings
@@ -266,6 +269,59 @@ Response: Call weather API, format response...
 
 Additional considerations or limitations.
 ```
+
+---
+
+## Skills with External APIs
+
+Some skills integrate external APIs:
+
+- **research_assistant**: Semantic Scholar (no API key required)
+- **weather**: Open-Meteo (no API key required)
+- **recipe_finder**: TheMealDB, Spoonacular (API keys optional)
+- **michelino_marketing**: Tavily (API key required - set TAVILY_API_KEY)
+
+API-dependent skills degrade gracefully if keys aren't configured.
+
+### Best Practices for API Integration
+
+**1. Document API requirements in `references/`**
+
+- Complete API function signature and parameters
+- Best practices for query construction
+- Response format and error handling
+- Rate limits and usage guidelines
+
+**2. Handle missing API keys gracefully**
+
+```python
+# In src/agent.py
+if _settings.tavily_api_key:
+    tavily_tool = tavily_search_tool(_settings.tavily_api_key)
+    skill_agent.register_tool(tavily_tool)
+else:
+    logger.info("tavily_disabled: API key not provided")
+```
+
+**3. Provide clear setup instructions in skill**
+
+```markdown
+## Notes
+
+### API Requirements
+
+- Requires `TAVILY_API_KEY` environment variable
+- Free tier: 1000 searches/month
+- Get key from: https://app.tavily.com/home
+```
+
+**4. Handle API errors in skill instructions**
+
+- Missing API key → setup instructions
+- Rate limits → inform user of options
+- No results → suggest alternatives
+
+See `skills/michelino_marketing/` for complete implementation example.
 
 ---
 

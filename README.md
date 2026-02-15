@@ -97,6 +97,7 @@ You'll see a Rich-based interface where you can interact with the agent. Try ask
 - "Find papers about machine learning"
 - "What can I make with chicken and garlic?"
 - "What time is it in Tokyo?"
+- "Research the restaurant market in Miami"
 
 ## Included Skills
 
@@ -160,6 +161,41 @@ Review code for quality, security, and best practices with extensive reference d
 User: Review this code for security issues
 Agent: [loads code_review skill] [loads security_checklist]
        I'll analyze this against security best practices...
+```
+
+### Michelino Marketing (`michelino_marketing`)
+
+Conduct comprehensive market research for specific industries in cities using Tavily web search.
+
+**When to use:**
+
+- Market analysis for local industries
+- Competitive landscape research
+- Marketing opportunity identification
+- Business planning and intelligence
+
+**Example queries:**
+
+- "Research the restaurant market in Miami"
+- "What's the healthcare industry like in Boston?"
+- "Tell me about retail opportunities in Austin"
+
+**Requirements:** TAVILY_API_KEY environment variable (optional - skill won't activate without it)
+
+**Progressive disclosure:**
+
+- **Level 2**: Conversational research workflow with strategic query construction
+- **Level 3**: Tavily API reference, market research methodology, industry keyword mappings
+
+```
+User: Research the restaurant market in Miami
+Agent: [loads michelino_marketing skill] [loads tavily_api_reference]
+       [loads market_research_guide]
+       [executes 3 Tavily searches]
+
+       # Market Research Report: Restaurants in Miami
+
+       Miami's restaurant market ($3.2B, 2025) is growing 15% annually...
 ```
 
 ## Architecture

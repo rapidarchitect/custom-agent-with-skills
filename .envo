@@ -1,15 +1,15 @@
 # =============================================================================
 # PROVIDER SELECTION - Choose one: openrouter, openai, or ollama
 # =============================================================================
-LLM_PROVIDER=ollama
+LLM_PROVIDER=openrouter
 
 # =============================================================================
 # OPENROUTER CONFIGURATION
 # =============================================================================
 # Use this for OpenRouter (https://openrouter.ai)
 LLM_API_KEY=sk-or-v1-your-api-key-here
-LLM_MODEL=anthropic/claude-haiku-4.5
-LLM_BASE_URL=https://10.0.0.123:11434/api/v1
+LLM_MODEL=openai/gpt-5.2
+LLM_BASE_URL=https://openrouter.ai/api/v1
 
 # Optional: App attribution for OpenRouter analytics
 # OPENROUTER_APP_URL=https://yourdomain.com
@@ -52,3 +52,11 @@ LOG_LEVEL=INFO
 LOGFIRE_TOKEN=
 LOGFIRE_SERVICE_NAME=skill-agent
 LOGFIRE_ENVIRONMENT=development
+
+# =============================================================================
+# TAVILY SEARCH API (Optional)
+# =============================================================================
+# Get API key from: https://app.tavily.com/home
+# Free tier: 1000 searches/month
+# Leave blank to disable Tavily search functionality
+TAVILY_API_KEY=
